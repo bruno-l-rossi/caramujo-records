@@ -151,6 +151,7 @@ export async function onRequestGet({ params, request, env }) {
   return pagina(request, env, {
     // Tape vai pro Google (pedido de 26/09/2026); pasta de artista segue privada
     indexar: tape,
+    abertura: !tape,   // 21/11/2026: a pasta abre com a abertura da vitrine
     // texto do Google montado dos dados da tape (gêneros da loja, BPM, à venda; 10/10/2026)
     descricaoGoogle: tape
       ? textoGoogleTape(artist.name, tracksPagina, { preco: await precoDoBeat(request, env), gratis: !!artist.dl_beats })

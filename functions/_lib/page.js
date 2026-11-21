@@ -1,4 +1,5 @@
 import { topo, TOPO_PAGINA_CSS, TOPO_JS } from './topo.js';
+import { ABERTURA_CSS, ABERTURA_JS } from './abertura.js';
 import { preBeats, MARCA as MARCA_PRE } from './prebeats.js';
 // Monta a página do catálogo: pega o molde em /catalogo/app.html e injeta os dados.
 
@@ -99,7 +100,7 @@ export function capaDoR2(c, midia) {
   return m && midia ? `${midia}/capa/${m[1]}.jpg` : c;
 }
 
-export async function pagina(request, env, { titulo, descricao, url, capa, cat, indexar = false, descricaoGoogle = null, ogUrl = null }) {
+export async function pagina(request, env, { titulo, descricao, url, capa, cat, indexar = false, descricaoGoogle = null, ogUrl = null, abertura = false }) {
   const molde = await env.ASSETS.fetch(new URL('/catalogo/app.html', request.url));
   if (!molde.ok) return new Response('molde nao encontrado', { status: 500 });
 
@@ -110,6 +111,8 @@ export async function pagina(request, env, { titulo, descricao, url, capa, cat, 
   const capaCedo = cat && cat.artist && cat.artist.cover
     ? `\n<link rel="preload" as="image" href="${escapar(capaDoR2(cat.artist.cover, cat.midia))}" fetchpriority="high">` : '';
 
+  const pasta = !(cat && cat.artist && cat.artist.tape);
+  const abre = abertura && pasta;   // só a pasta do artista pede (os links /f/ e /p/ seguem sem)
   const html = (await molde.text())
     .replace('__TITULO__', escapar(titulo))
     .replace('__META__', metas({ titulo, descricao, url, capa, indexar, descricaoGoogle, ogUrl }) + capaCedo +
@@ -120,12 +123,13 @@ export async function pagina(request, env, { titulo, descricao, url, capa, cat, 
       ? preBeats((cat.tracks || []).filter((t) => t.kind === 'beat' && t.pagina).map((t) => ({ name: t.title, slug: t.pagina, bpm: t.bpm, sold: t.tag === 'vendido' })), 'Beats da tape')
       : ''))
     // rodada Q (18/10/2026): o topo do site (o mesmo da vitrine e das outras páginas), fixo no alto
-    .replace('<!--TOPO-->', () => topo(cat && cat.artist && cat.artist.tape ? 'tape' : 'pasta', '', null, { ativo: '' }))
+    // 21/11/2026: a pasta do artista abre com a mesma abertura da vitrine (1x por aba; tape não)
+    .replace('<!--TOPO-->', () => (abre ? ABERTURA_JS + '\n' : '') + topo(pasta ? 'pasta' : 'tape', '', null, { ativo: '' }))
     .replace('<!--TOPO_CSS-->', () => `<style>${TOPO_PAGINA_CSS}
 body>.topo{position:fixed;left:0;right:0;top:0}
 .stage{padding-top:54px;box-sizing:border-box}
 .navwrap{top:54px}
-</style>`)
+${abre ? ABERTURA_CSS : ''}</style>`)
     .replace('<!--TOPO_JS-->', () => TOPO_JS);
 
   const headers = { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' };
