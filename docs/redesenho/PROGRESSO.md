@@ -32,10 +32,10 @@ Etapas:
 - [x] F2.3 Faixa de retorno (teste77 novo)
 - [x] F2.4 Ganhos da loja entregues no Mac em 17/11 (79 testes ok). Falta o push do Bruno
 - [x] F2.5 Painel: o Hoje já era caixa de entrada (revisão 03/11); entrou o prazo dos serviços (21 dias desde o material, teste78). Entregue no Mac, falta o push
-- [x] F2.6 Site novo v1 em OUTPUTS/caramujo-novo (2 cliques no index.html): Beats, buscar e filtrar, salvos, retorno, ficha, Tapes, tape, Serviços, Carrinho, Fechar pedido, pedido pago (simulado), perfil, tema claro na Ajuda. Testado 390 e 1280 sem erro.
+- [x] F2.6 Site novo v1 em OUTPUTS/caramujo/caramujo-novo (2 cliques no index.html): Beats, buscar e filtrar, salvos, retorno, ficha, Tapes, tape, Serviços, Carrinho, Fechar pedido, pedido pago (simulado), perfil, tema claro na Ajuda. Testado 390 e 1280 sem erro.
 
 ## F2.6 decisões técnicas (17/11)
-- Site novo em OUTPUTS/caramujo-novo/ (pasta irmã, FORA do repo do site: nunca é publicado). Abre com 2 cliques no index.html (file://), sem servidor.
+- Site novo em OUTPUTS/caramujo/caramujo-novo/ (pasta irmã, FORA do repo do site: nunca é publicado). Abre com 2 cliques no index.html (file://), sem servidor.
 - Dados: retrato do /api/vitrine tirado pelo navegador embutido em 17/11 (150 beats) em dados.js. Áudio e capas vêm do som.caramujorecords.com.br (precisa de internet pra tocar).
 - Pagamento DESLIGADO no site de teste (o botão Pagar só avisa). Nada toca D1, Mercado Pago ou o site no ar.
 - Estrutura: index.html + estilo.css + app.js + dados.js + LEIA-ME.md. Casca única por hash (#/beats, #/tapes, #/tape/x, #/servicos, #/carrinho, #/pagar, #/perfil): o <audio> nunca recarrega.
@@ -56,7 +56,7 @@ Pedido: adaptar o visual do site novo ao .github/docs/DESIGN.md (Cormorant + Hel
 ## F3.2 situação (18/11)
 - Conector do Netlify ligado. Site criado: caramujo-novo-teste (id a463abb4-aee3-4fb3-a5a9-81b6cfbb1bd7, time bruno-l-rossi), endereço https://caramujo-novo-teste.netlify.app, ainda SEM deploy.
 - Daqui não dá pra enviar arquivos: o deploy do conector é por linha de comando (npx @netlify/mcp) e api/mcp.netlify.com são bloqueados no container e no Mac. O import por URL pede link público; o compartilhamento público no Drive foi barrado pela segurança.
-- Pasta pronta pro Bruno arrastar: OUTPUTS/caramujo-novo-netlify (index.html único com tudo dentro + _headers + robots.txt, noindex). Arrastar em app.netlify.com/projects/caramujo-novo-teste/deploys.
+- Pasta pronta pro Bruno arrastar: OUTPUTS/caramujo/caramujo-novo/netlify (index.html único com tudo dentro + _headers + robots.txt, noindex). Arrastar em app.netlify.com/projects/caramujo-novo-teste/deploys.
 - Ficou no Drive do Bruno (privado) o arquivo caramujo-novo-teste.html (id 1Njwmj2p0uBZLyO733YWg0vrBXxlXlbbt). Pode ir pro lixo depois.
 - Pra republicar depois de mudança: gerar o arquivo único de novo (script em /home/claude/novo → /home/claude/unico) e arrastar de novo.
 
