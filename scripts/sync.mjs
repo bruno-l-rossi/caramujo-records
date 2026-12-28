@@ -589,11 +589,12 @@ async function umaPasta(pasta, dir) {
     console.log('    sem imagem na pasta, fica o logo da Caramujo');
   }
 
-  const fim = await ingest('done', { folderId: pasta.id }, {
+  await ingest('done', { folderId: pasta.id }, {
     ids: faixas.map((f) => f.id),
     capa: capaChave
   });
-  console.log(`    link: ${SITE}${fim.link}`);
+  // Sem o link aqui: o log do GitHub é público e o link abre a pasta do artista sem senha.
+  console.log('    no site');
 }
 
 main().catch((e) => { console.error('parou:', e.message); process.exit(1); });
