@@ -39,13 +39,18 @@ footer.rod-cr a.foot-perfil{border-bottom:1px solid var(--wire);transition:color
 ${CSS_RODAPE_GENEROS.replace(/\.foot-generos/g, 'footer.rod-cr .foot-generos')}
 body.com-player footer.rod-cr{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}`;
 
+// 28/12/2026: o ano sai do relógio, no horário de São Paulo (antes era 2026 fixo). Sempre dentro da função:
+// fora dela a Cloudflare devolve 1970. comAno troca o ano do rodapé escrito à mão no index.html.
+const ano = () => new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', year: 'numeric' }).format(new Date());
+export const comAno = (html) => html.replace(/© \d{4} Caramujo Records —/, `© ${ano()} Caramujo Records —`);
+
 // de = origem do clique no selo (vai pra vitrine)
 export function rodape(de = '') {
   return `<footer class="rod-cr">
   ${generosDoRodape()}
   <a href="/"${de ? deAttr(de) : ''} aria-label="Caramujo Records"><img loading="lazy" width="400" height="400" src="/assets/brand/selo-creme.svg" alt="Caramujo Records"></a>
   <p><a class="foot-perfil" href="mailto:contato@caramujorecords.com.br">contato@caramujorecords.com.br</a></p>
-  <p>© 2026 Caramujo Records — São Carlos, SP</p>
+  <p>© ${ano()} Caramujo Records — São Carlos, SP</p>
   <p><a class="foot-perfil" href="/rideblan33">@rideblan33</a> · Todos os direitos reservados</p>
 </footer>`;
 }

@@ -2649,6 +2649,17 @@ try{
     try{ f.fechar(); }catch(_){}
   });
   new MutationObserver(confere).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','hidden']});
+  // Esc fecha o checkout (28/12/2026). Na etapa do pagamento e com o PIX na tela não fecha: um Esc sem
+  // querer derrubaria um pagamento em andamento. Aí avisa como sair, igual ao voltar do celular.
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape'||e.isComposing||!tem('mpModal','open')) return;
+    var p2=$('mpStep2'), pix=$('mpPixPending');
+    if((p2&&p2.style.display!=='none')||($('mpStep3').style.display!=='none'&&pix&&pix.style.display==='block')){
+      try{ showToast('O pagamento segue aberto aqui. Pra sair, toque no X.',4000); }catch(_){}
+      return;
+    }
+    closeCheckout();
+  });
 })();
 }catch(e){ setTimeout(function(){ throw e; }); }
 
@@ -3307,7 +3318,11 @@ try{(function(){
         (f.capa?'<img class="ci-capa" src="'+esc(f.capa)+'" alt="">':'<span class="ci-capa vazia"></span>');
       l.insertBefore(d,l.firstChild);
       var t=l.querySelector('.ci-t');
-      if(t&&b&&!c.stems) t.textContent='Beat · '+rot(b.genre)+(b.bpm?' · '+b.bpm+' BPM':'')+(b.key?' · '+b.key:'');
+      if(t&&b&&!c.stems){
+        t.textContent='Beat · '+rot(b.genre)+(b.bpm?' · '+b.bpm+' BPM':'')+(b.key?' · ':'');
+        // o tom fica como se escreve (28/12/2026): em maiúscula o Am virava AM, que se lê como maior
+        if(b.key){ var tm=document.createElement('span'); tm.className='ci-tom'; tm.textContent=b.key; t.appendChild(tm); }
+      }
     }
   }
   var cpb=$('cpBody');

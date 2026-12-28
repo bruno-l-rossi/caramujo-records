@@ -252,6 +252,7 @@ footer p{
 .ci{display:flex;align-items:center;justify-content:space-between;padding:.85rem 0;border-bottom:1px solid var(--wire);}
 .ci-n{font-family:'Cormorant Garamond',sans-serif;font-size:.95rem;text-transform:uppercase;color:var(--cream);}
 .ci-t{font-size:.58rem;color:var(--fosco);letter-spacing:.1em;text-transform:uppercase;}
+.ci-tom{text-transform:none;}
 .ci-p{font-family:'Cormorant Garamond',sans-serif;color:var(--fire);margin-left:.8rem;}
 .ci-rm{background:none;border:none;color:var(--dim);cursor:pointer;font-size:.85rem;margin-left:.4rem;transition:color .14s;}
 .ci-rm:hover{color:var(--fire);}
@@ -744,6 +745,8 @@ button.sort-select.on{background:var(--clay);border-color:var(--clay);color:var(
   color:var(--cream);cursor:pointer;transition:background .14s;
   margin-top:.5rem;
 }
+#mpStep1Btn{padding-left:.5rem;padding-right:.5rem;letter-spacing:.08em;white-space:nowrap;}
+@media(max-width:360px){#mpStep1Btn{font-size:.95rem;letter-spacing:0;}}
 .mp-btn-primary:hover{background:var(--fire);}
 .mp-btn-primary:disabled{background:var(--loam);color:var(--dim);cursor:not-allowed;}
 .mp-back{

@@ -11,6 +11,7 @@ import { lojaParaPagina, injetar, lerEstatico } from './_lib/loja.js';
 import { injetarNumeros } from './_lib/numeros.js';
 import { injetarGravou } from './_lib/gravouvitrine.js';
 import { injetarPreBeats } from './_lib/prebeats.js';
+import { comAno } from './_lib/rodape.js';
 
 // Os mesmos cabeçalhos do bloco /* do _headers (moram em _lib/cabecalhos.js desde
 // 03/10/2026: as páginas de beat e de gênero usam os mesmos).
@@ -36,6 +37,8 @@ export async function onRequest({ request, env }) {
     console.error('index sem loja', e && e.message);
     saida = injetarPreBeats(injetarGravou(injetar(html, null), null), [], '');
   }
+
+  saida = comAno(saida);   // o ano do rodapé (28/12/2026)
 
   const headers = new Headers({ 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' });
   for (const [k, v] of Object.entries(CABECALHOS)) headers.set(k, v);
