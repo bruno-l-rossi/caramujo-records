@@ -34,7 +34,7 @@ const IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 const CSS = `
 @font-face{font-family:'Cormorant Garamond';font-weight:500;font-display:swap;src:url(/assets/fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'IBM Plex Mono';font-weight:400;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}
-:root{--black:#14110d;--deep:#1A1815;--mole:#221e18;--loam:#3a3127;--clay:#A87B4A;--amber:#c3a074;--bone:#E8E0CF;--cream:#f2ecdf;--fire:#b98f5e;--dim:#6f6757;--wire:#332c22;--read:#b89e72;--label:#9e7c48;
+:root{--black:#14110d;--deep:#1A1815;--mole:#221e18;--loam:#3a3127;--clay:#A87B4A;--amber:#c3a074;--bone:#E8E0CF;--cream:#f2ecdf;--fire:#b98f5e;--dim:#6f6757;--fosco:#948365;--wire:#332c22;--read:#b89e72;--label:#9e7c48;
   --serif:'Cormorant Garamond',Georgia,serif;--sans:'Helvetica Neue',Helvetica,Arial,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -55,13 +55,13 @@ footer{flex:none}
 h1{font-family:var(--serif);font-weight:500;font-size:2.7rem;line-height:1;color:var(--cream);margin:.7rem 0 .9rem;text-wrap:balance}
 .lede{font-size:.92rem;line-height:1.7;color:var(--read)}
 .lede b{color:var(--cream);font-weight:600}
-.guarda{margin-top:1rem;font-family:var(--mono);font-size:.68rem;line-height:1.6;color:var(--dim)}
+.guarda{margin-top:1rem;font-family:var(--mono);font-size:.68rem;line-height:1.6;color:var(--fosco)}
 .teste{margin-top:1.2rem;padding:12px 14px;border:1px solid var(--clay);border-left:3px solid var(--fire);font-size:.8rem;line-height:1.6;color:var(--read)}
 .teste b{color:var(--cream)}
 .sec{margin-top:2.4rem}
 .sec-cab{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding-bottom:.7rem;border-bottom:1px solid var(--wire);margin-bottom:1rem}
 .sec-cab h2{font-size:.66rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--label)}
-.sec-cab span{font-family:var(--mono);font-size:.66rem;color:var(--dim)}
+.sec-cab span{font-family:var(--mono);font-size:.66rem;color:var(--fosco)}
 .beat{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:14px;border:1px solid var(--wire);background:var(--deep)}
 .beat+.beat{margin-top:10px}
 .beat img{width:64px;height:64px;object-fit:cover;border:1px solid var(--wire);background:var(--mole);display:block}
@@ -101,22 +101,22 @@ h1{font-family:var(--serif);font-weight:500;font-size:2.7rem;line-height:1;color
 .st h3{font-family:var(--serif);font-weight:500;font-size:1.7rem;color:var(--cream);line-height:1.1}
 .st .pz{margin-top:6px;font-family:var(--mono);font-size:.66rem;color:var(--read)}
 .passos{list-style:none;margin:18px 0 6px;position:relative}
-.passos li{position:relative;padding:0 0 16px 26px;font-size:.84rem;color:var(--dim)}
+.passos li{position:relative;padding:0 0 16px 26px;font-size:.84rem;color:var(--fosco)}
 .passos li:before{content:'';position:absolute;left:3px;top:4px;width:9px;height:9px;border-radius:50%;border:1px solid var(--loam);background:var(--black)}
 .passos li:after{content:'';position:absolute;left:7px;top:15px;bottom:0;width:1px;background:var(--wire)}
 .passos li:last-child:after{display:none}
 .passos li.ok{color:var(--bone)}.passos li.ok:before{background:var(--fire);border-color:var(--fire)}
 .passos li.ag{color:var(--cream);font-weight:600}.passos li.ag:before{background:var(--fire);border-color:var(--fire);box-shadow:0 0 0 4px rgba(185,143,94,.25)}
-.passos small{display:block;font-family:var(--mono);font-weight:400;font-size:.62rem;color:var(--dim);margin-top:2px}
+.passos small{display:block;font-family:var(--mono);font-weight:400;font-size:.62rem;color:var(--fosco);margin-top:2px}
 .fm{margin-top:14px;padding:16px;border:1px solid var(--wire);background:var(--black)}
 .fm[hidden]{display:none}
 .fm h4{font-family:var(--serif);font-weight:500;font-size:1.35rem;color:var(--cream)}
 .fm p{font-size:.8rem;line-height:1.6;color:var(--read);margin-top:6px}
 .fm label{display:block;margin-top:14px;font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--label)}
-.fm label i{font-style:normal;font-weight:400;letter-spacing:.06em;text-transform:none;color:var(--dim)}
+.fm label i{font-style:normal;font-weight:400;letter-spacing:.06em;text-transform:none;color:var(--fosco)}
 .fm input,.fm textarea{display:block;width:100%;margin-top:6px;min-height:46px;border:1px solid var(--wire);border-radius:0;background:var(--mole);padding:12px;font-family:var(--mono);font-size:.78rem;color:var(--cream);-webkit-appearance:none}
 .fm textarea{min-height:84px;resize:vertical}
-.fm input::placeholder,.fm textarea::placeholder{color:var(--dim)}
+.fm input::placeholder,.fm textarea::placeholder{color:var(--fosco)}
 .fm input:focus,.fm textarea:focus{outline:none;border-color:var(--fire)}
 .fm button{margin-top:16px;width:100%;display:flex;align-items:center;justify-content:center;min-height:50px;border:0;background:var(--bone);color:var(--deep);font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
 .fm button:disabled{opacity:.6;cursor:default}
@@ -127,13 +127,13 @@ h1{font-family:var(--serif);font-weight:500;font-size:2.7rem;line-height:1;color
 .mandou{margin-top:14px;padding:14px 16px;border:1px solid var(--wire);background:var(--black)}
 .mandou .rot{font-size:.58rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--label)}
 .mandou dl{margin-top:8px;font-size:.78rem;line-height:1.6}
-.mandou dt{margin-top:8px;font-family:var(--mono);font-size:.6rem;color:var(--dim);text-transform:lowercase}
+.mandou dt{margin-top:8px;font-family:var(--mono);font-size:.6rem;color:var(--fosco);text-transform:lowercase}
 .mandou dd{color:var(--bone);overflow-wrap:anywhere}
 .mandou dd a{color:var(--fire)}
 .mandou .cab-m{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .troca{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--clay);background:transparent;font:700 .6rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--bone);cursor:pointer}
 .troca:hover{border-color:var(--fire);color:var(--cream)}
-.mandou .pode{margin-top:10px;font-family:var(--mono);font-size:.62rem;color:var(--dim)}
+.mandou .pode{margin-top:10px;font-family:var(--mono);font-size:.62rem;color:var(--fosco)}
 .pronto{margin-top:14px}
 .pronto .b{min-height:52px}
 ${RODAPE_CSS}

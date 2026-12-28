@@ -165,7 +165,7 @@ html.abre .topo-tag,html.abre .nav-logo img{opacity:0;animation:abMostra 0s line
 .pg-num{font-family:'IBM Plex Mono',monospace;font-size:.72rem;min-width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:1px solid var(--wire);background:transparent;color:var(--read);cursor:pointer;transition:background .14s,color .14s;}
 .pg-num:hover{border-color:var(--ember);color:var(--cream);}
 .pg-num.pg-cur{background:var(--ember);border-color:var(--ember);color:var(--cream);cursor:default;}
-.pg-dots{color:var(--dim);font-size:.72rem;padding:0 .15rem;}
+.pg-dots{color:var(--fosco);font-size:.72rem;padding:0 .15rem;}
 .pagination-info{font-size:.88rem;letter-spacing:.1em;color:var(--cream);font-weight:700;}
 .pagination-btns{display:flex;align-items:center;gap:.4rem;}
 .pg-btn{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:.72rem;letter-spacing:.1em;font-weight:700;padding:.3rem .8rem;border:1px solid var(--wire);background:transparent;color:var(--cream);cursor:pointer;transition:background .14s,color .14s;}
@@ -184,7 +184,7 @@ html.abre .topo-tag,html.abre .nav-logo img{opacity:0;animation:abMostra 0s line
   letter-spacing:.2em;text-transform:uppercase;
   padding:.55rem 1.3rem;
   border:none;border-right:1px solid var(--wire);border-bottom:1px solid var(--wire);
-  color:var(--dim);cursor:pointer;transition:all .15s;
+  color:var(--fosco);cursor:pointer;transition:all .15s;
   white-space:nowrap;flex-shrink:0;
 }
 .ft:last-child{border-right:none;}
@@ -245,16 +245,16 @@ footer p{
   display:flex;align-items:center;justify-content:space-between;
 }
 .cp-head h3{font-family:'Cormorant Garamond',sans-serif;font-size:1.2rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cream);}
-.cp-x{background:none;border:none;color:var(--dim);font-size:1.1rem;cursor:pointer;transition:color .14s;}
+.cp-x{background:none;border:none;color:var(--fosco);font-size:1.1rem;cursor:pointer;transition:color .14s;}
 .cp-x:hover{color:var(--cream);}
 .cp-body{flex:1;overflow-y:auto;padding:1.2rem 1.8rem;}
-.cp-empty{text-align:center;color:var(--dim);font-size:.76rem;padding:3rem 0;}
+.cp-empty{text-align:center;color:var(--fosco);font-size:.76rem;padding:3rem 0;}
 .ci{display:flex;align-items:center;justify-content:space-between;padding:.85rem 0;border-bottom:1px solid var(--wire);}
 .ci-n{font-family:'Cormorant Garamond',sans-serif;font-size:.95rem;text-transform:uppercase;color:var(--cream);}
 .ci-t{font-size:.58rem;color:var(--fosco);letter-spacing:.1em;text-transform:uppercase;}
 .ci-tom{text-transform:none;}
 .ci-p{font-family:'Cormorant Garamond',sans-serif;color:var(--fire);margin-left:.8rem;}
-.ci-rm{background:none;border:none;color:var(--dim);cursor:pointer;font-size:.85rem;margin-left:.4rem;transition:color .14s;}
+.ci-rm{background:none;border:none;color:var(--fosco);cursor:pointer;font-size:.85rem;margin-left:.4rem;transition:color .14s;}
 .ci-rm:hover{color:var(--fire);}
 .ci-qty{display:flex;align-items:center;gap:0;margin-left:.8rem;}
 .ci-qty-btn{background:var(--mole);border:1px solid var(--wire);color:var(--bone);width:22px;height:22px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.9rem;line-height:1;transition:background .12s;}
@@ -271,7 +271,7 @@ footer p{
   padding:.55rem .7rem;outline:none;
 }
 .cp-coupon-input:focus{border-color:var(--ember);}
-.cp-coupon-input::placeholder{color:var(--dim);}
+.cp-coupon-input::placeholder{color:var(--fosco);}
 .cp-coupon-btn{
   background:var(--loam);border:none;color:var(--bone);
   font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:.72rem;
@@ -535,7 +535,7 @@ button.sort-select.on{background:var(--clay);border-color:var(--clay);color:var(
 #beatCards .ficha{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--read);margin-top:3px;
   letter-spacing:.02em}
 #beatCards .ficha em{font-style:normal;color:var(--clay);text-transform:uppercase;font-size:.64rem;letter-spacing:.1em}
-#beatCards .dur{flex:none;font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--dim);
+#beatCards .dur{flex:none;font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--fosco);
   font-variant-numeric:tabular-nums}
 .preco{flex:none;display:inline-flex;align-items:center;gap:7px;background:var(--bone);color:var(--black);
   border:1px solid var(--bone);font-family:'IBM Plex Mono',monospace;font-size:.76rem;font-weight:500;
@@ -547,7 +547,7 @@ button.sort-select.on{background:var(--clay);border-color:var(--clay);color:var(
   min-width:96px;min-height:42px;padding:.4rem .7rem;border:1px solid var(--wire);text-decoration:none;
   transition:border-color .14s,background .14s}
 /* 12/10/2026: o blood puro some no fundo escuro; texto pequeno usa o blood clareado com bone */
-#beatCards .vendido i{font-style:normal;font-size:.52rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:color-mix(in srgb,var(--blood) 68%,var(--bone));line-height:1}
+#beatCards .vendido i{font-style:normal;font-size:.52rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:color-mix(in srgb,var(--blood) 62%,var(--bone));line-height:1}
 #beatCards .vendido span{display:inline-flex;align-items:center;gap:5px;font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--bone);line-height:1}
 #beatCards .vendido span b{font:500 1.05rem/.6 'Cormorant Garamond',serif;color:var(--clay);transition:transform .14s,color .14s}
 #beatCards .vendido:hover,#beatCards .vendido:focus-visible{border-color:var(--fire);background:rgba(185,143,94,.08)}
@@ -719,7 +719,7 @@ button.sort-select.on{background:var(--clay);border-color:var(--clay);color:var(
   margin-top:.3rem;
 }
 .mp-modal-x{
-  background:none;border:none;color:var(--dim);
+  background:none;border:none;color:var(--fosco);
   font-size:1.1rem;cursor:pointer;transition:color .14s;flex-shrink:0;
 }
 .mp-modal-x:hover{color:var(--cream);}
@@ -966,7 +966,7 @@ a.ft{text-decoration:none;display:inline-flex;align-items:center}
   .nav-links li.tem-sub.abre>a::after{transform:translateY(-25%) rotate(-135deg)}
   .nav-links li.tem-sub.abre>.sub-gen{display:block;position:static;min-width:0;border:0;border-bottom:1px solid var(--wire);background:rgba(20,17,13,.6);padding:4px 1.4rem 16px}
   .nav-links .sub-gen a{border:0;height:auto;padding:9px 0;font-size:1.12rem;color:var(--read)}
-  .nav-links .sub-gen a i{display:inline;font:400 .68rem 'IBM Plex Mono',monospace;font-style:normal;color:var(--dim);margin-left:7px}
+  .nav-links .sub-gen a i{display:inline;font:400 .68rem 'IBM Plex Mono',monospace;font-style:normal;color:var(--fosco);margin-left:7px}
   .nav-links .sub-gen a.sg-todos{display:flex;align-items:center;gap:10px;margin:6px 0 10px;padding:15px 16px;border:1px solid var(--clay);background:rgba(185,143,94,.1);color:var(--fire);font-size:.76rem;letter-spacing:.2em}
   .nav-links .sub-gen a.sg-todos span{flex:1}
   .nav-links .sub-gen a.sg-todos i{margin:0;letter-spacing:.02em;text-transform:none;color:var(--bone)}
@@ -991,8 +991,8 @@ a.ft{text-decoration:none;display:inline-flex;align-items:center}
 .mp-ok-k{font-size:.62rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--fire);margin-bottom:.45rem}
 .mp-ok-t{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:2.1rem;line-height:1.1;color:var(--cream);margin-bottom:.9rem}
 .mp-ok-p{font-size:.84rem;line-height:1.7;color:var(--read);max-width:340px;margin:0 auto 1.6rem}
-.mp-ok-nota{font-family:'IBM Plex Mono',monospace;font-size:.66rem;line-height:1.6;color:var(--dim);margin:.6rem auto 1.4rem;max-width:320px}
-.mp-ok-assina{margin-top:1.4rem;font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.06em;color:var(--dim)}
+.mp-ok-nota{font-family:'IBM Plex Mono',monospace;font-size:.66rem;line-height:1.6;color:var(--fosco);margin:.6rem auto 1.4rem;max-width:320px}
+.mp-ok-assina{margin-top:1.4rem;font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.06em;color:var(--fosco)}
 
 /* Nome do beat vendido na lista (11/10/2026): no mouse, o mesmo sublinhado dos à venda (é li */
 @media(hover:hover) and (pointer:fine){
@@ -1008,7 +1008,7 @@ a.ft{text-decoration:none;display:inline-flex;align-items:center}
 .cp-l.off{color:var(--fire);background:rgba(185,143,94,.12);margin:2px 0}
 .cp-l.off span:first-child{font-weight:600}
 .cp-l.off span:last-child{color:var(--cream);font-weight:600}
-.ci-p s{color:var(--dim);text-decoration-color:var(--dim);margin-right:.25rem;font-size:.9em}
+.ci-p s{color:var(--fosco);text-decoration-color:var(--dim);margin-right:.25rem;font-size:.9em}
 
 /* Fique por dentro (11/10/2026): cadastro na lista com cupom de 25%, no fim da lista de beats */
 
@@ -1024,7 +1024,7 @@ a.ft{text-decoration:none;display:inline-flex;align-items:center}
 .lm-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
 .lm-bar i{height:5px;background:var(--loam)}
 .lm-bar i.on{background:var(--fire)}
-.lm-num{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:6px;font-family:'IBM Plex Mono',monospace;font-size:.56rem;color:var(--dim);text-align:center;white-space:nowrap}
+.lm-num{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:6px;font-family:'IBM Plex Mono',monospace;font-size:.56rem;color:var(--fosco);text-align:center;white-space:nowrap}
 .lm-num span.on{color:var(--bone)}
 
 /* ═══ BARRA DOS BEATS (16/10/2026, opção A do Bruno) ═══ */
@@ -1033,13 +1033,13 @@ a.ft{text-decoration:none;display:inline-flex;align-items:center}
 .nb-busca{flex:1 1 220px;min-width:0;display:flex;align-items:center;gap:.6rem;min-height:46px;padding:0 0 0 1rem;border:1px solid var(--clay);background:var(--deep);cursor:text;transition:border-color .14s}
 .nb-busca svg{width:16px;height:16px;flex:none;color:var(--amber)}
 #nbar .nb-busca .pg-search-input{flex:1;min-width:0;height:44px;border:0;background:none;box-shadow:none;padding:0 1rem 0 0;font-size:.78rem;color:var(--bone)}
-#nbar .nb-busca .pg-search-input::placeholder{color:var(--dim)}
+#nbar .nb-busca .pg-search-input::placeholder{color:var(--fosco)}
 .nb-busca:focus-within{border-color:var(--fire)}
 .nb-ic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;padding:0;border:1px solid var(--wire);background:var(--deep);color:var(--amber);font-size:1rem;cursor:pointer;transition:border-color .14s,background .14s,color .14s}
 .nb-ic:hover{border-color:var(--clay);background:var(--clay);color:var(--black)}
 .nb-dd{position:relative}
 .nb-sel,.nb-tg{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:46px;padding:0 .9rem;border:1px solid var(--wire);background:var(--deep);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--bone);white-space:nowrap;cursor:pointer;transition:border-color .14s}
-.nb-sel small{font-size:.58rem;font-weight:700;color:var(--dim);letter-spacing:.14em}
+.nb-sel small{font-size:.58rem;font-weight:700;color:var(--fosco);letter-spacing:.14em}
 .nb-sel i{font-style:normal;color:var(--amber);transition:transform .2s}
 .nb-sel:hover,.nb-tg:hover{border-color:var(--clay)}
 .nb-sel[aria-expanded="true"]{border-color:var(--fire)}
@@ -1057,7 +1057,7 @@ a.ft{text-decoration:none;display:inline-flex;align-items:center}
 .mn{position:absolute;top:calc(100% + 6px);left:0;z-index:70;min-width:240px;background:var(--deep);border:1px solid var(--clay);box-shadow:0 18px 40px rgba(0,0,0,.6);padding:.3rem 0 .4rem}
 .mn[hidden]{display:none}
 .mn-t{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem .9rem .35rem}
-.mn-t b{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:.58rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.mn-t b{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:.58rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--fosco)}
 .mn-x{display:none;background:none;border:0;color:var(--amber);font-size:1.4rem;line-height:1;cursor:pointer;min-width:40px;min-height:40px}
 #nbar .mn-gen{min-width:380px}
 #nbar .mn-gen .ftabs{display:grid;grid-template-columns:1fr 1fr;gap:0;border:0;padding:0 .3rem}
@@ -1066,7 +1066,7 @@ a.ft{text-decoration:none;display:inline-flex;align-items:center}
 #nbar .mn .ft.on{background:none;color:var(--fire)}
 #nbar .mn .ft.on:after{content:'✓';color:var(--fire);margin-left:.6rem}
 .mn-o{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;min-height:52px;padding:.65rem .9rem;border:0;background:none;color:var(--bone);text-align:left;cursor:pointer;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:.86rem}
-.mn-o small{display:block;margin-top:.15rem;font-family:'IBM Plex Mono',monospace;font-size:.66rem;color:var(--dim)}
+.mn-o small{display:block;margin-top:.15rem;font-family:'IBM Plex Mono',monospace;font-size:.66rem;color:var(--fosco)}
 .mn-o:hover,.mn-o:focus-visible{background:rgba(255,255,255,.05)}
 .mn-o.on{color:var(--fire)}
 .mn-o.on:after{content:'✓';color:var(--fire)}
@@ -1082,7 +1082,7 @@ a.ft{text-decoration:none;display:inline-flex;align-items:center}
 .lm-l i{font-style:normal;color:var(--fire);margin-left:.3rem}
 .lm-pe{margin:.3rem 0 0;padding:.6rem .9rem .3rem;border-top:1px solid var(--wire);font-size:.72rem;line-height:1.55;color:var(--read)}
 #beatCards .preco .lm-prox{display:inline-flex;flex-direction:column;align-items:flex-end;line-height:1.15}
-#beatCards .preco .lm-prox s{font-size:.62rem;color:var(--dim);text-decoration-color:var(--blood)}
+#beatCards .preco .lm-prox s{font-size:.62rem;color:var(--fosco);text-decoration-color:var(--blood)}
 .mn-fundo{position:fixed;inset:0;z-index:8300;background:rgba(0,0,0,.62)}
 .mn-fundo[hidden]{display:none}
 @media(max-width:860px){
@@ -1140,7 +1140,7 @@ a.ft{text-decoration:none;display:inline-flex;align-items:center}
 .qg-mos{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:2px}
 .qg-card .qg-mos img{width:100%;height:100%;border:0;border-radius:0;object-fit:cover;display:block}
 .qg-veu{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(20,17,13,.6);color:var(--cream);font-family:var(--serif);font-size:1.9rem;font-weight:600;line-height:1;transition:background .2s}
-.qg-card .qg-n{display:block;font-style:normal;font-size:.68rem;color:var(--dim);margin-top:2px}
+.qg-card .qg-n{display:block;font-style:normal;font-size:.68rem;color:var(--fosco);margin-top:2px}
 .qg-todos b{color:var(--fire)}
 .qg-card b{display:block;margin-top:10px;font-size:.74rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (hover:hover){.qg-ver:hover{color:var(--cream);border-bottom-color:var(--cream)}.qg-card:hover b{color:var(--cream)}.qg-card:hover img{border-color:var(--fire)}.qg-todos:hover .qg-mais{border-color:var(--fire)}.qg-todos:hover .qg-veu{background:rgba(20,17,13,.38)}}
@@ -1197,9 +1197,9 @@ a.ft{text-decoration:none;display:inline-flex;align-items:center}
 .sl-bt svg{width:17px;height:17px;flex:none}
 .sl-bt:disabled{opacity:.6}
 .sl-bt.sl-cont{background:none;color:var(--cream);border:1px solid var(--wire)}
-.sl-ou{display:flex;align-items:center;gap:12px;margin:16px 0 6px;color:var(--dim);font:400 .7rem var(--mono)}
+.sl-ou{display:flex;align-items:center;gap:12px;margin:16px 0 6px;color:var(--fosco);font:400 .7rem var(--mono)}
 .sl-ou:before,.sl-ou:after{content:'';flex:1;border-top:1px solid var(--wire)}
-.sl-link{display:block;margin-top:8px;font:400 .68rem var(--mono);color:var(--dim);word-break:break-all;user-select:all}
+.sl-link{display:block;margin-top:8px;font:400 .68rem var(--mono);color:var(--fosco);word-break:break-all;user-select:all}
 .sl-folha .sl-msg{margin:10px 0 0;padding:10px 12px;border-left:2px solid var(--fire);background:rgba(185,143,94,.08);color:var(--bone)}
 .sl-folha .sl-msg.erro{border-left-color:var(--blood)}
 @media(max-width:860px){.nb-conta:has(.sl-pill:not([hidden])){flex:1 1 100%;align-items:center}.nb-conta .sl-pill{margin-left:auto}}
@@ -1294,7 +1294,7 @@ a.ft{text-decoration:none;display:inline-flex;align-items:center}
 /* 5 (25/10/2026): depoimento embaixo do Quem já gravou e o "Quem faz o som" num ca */
 .qg-depo{margin:1.8rem 0 0;padding:0}
 .qg-depo p{margin:0;font:italic 500 1.2rem/1.4 var(--serif);color:var(--bone)}
-.qg-depo cite{display:block;margin-top:6px;font:400 .66rem 'IBM Plex Mono',monospace;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--label)}
+.qg-depo cite{display:block;margin-top:6px;font:400 .66rem 'IBM Plex Mono',monospace;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--read)}
 #estudio{padding-top:3.4rem;padding-bottom:4rem}
 /* 26/10 (rodada W, opção A): faixa com a foto do estúdio */
 .eu-card{position:relative;overflow:hidden;display:grid;grid-template-columns:84px minmax(0,1fr);grid-template-areas:"foto foto" "anel tx";column-gap:16px;align-items:center;padding:0 18px 20px;border:1px solid var(--wire);background:var(--black);text-decoration:none;color:var(--bone)}
@@ -1318,7 +1318,7 @@ a.ft{text-decoration:none;display:inline-flex;align-items:center}
 .eu-anel{width:116px;height:116px}.eu-tx b{font-size:2.3rem}.eu-p{font-size:.86rem}}
 
 /* rodada AF (04/11/2026): a lista dos beats que o servidor manda no HTML (function */
-.pre-beats{max-width:960px;margin:0 auto;padding:1rem;font-size:.85rem;line-height:1.7;color:var(--read)}.pre-beats p{margin:0 0 .5rem;color:var(--label);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}.pre-beats ul{list-style:none;margin:0;padding:0;columns:2}.pre-beats a{color:var(--cream)}.pre-beats span{color:var(--dim)}html.js .pre-beats{display:none}
+.pre-beats{max-width:960px;margin:0 auto;padding:1rem;font-size:.85rem;line-height:1.7;color:var(--read)}.pre-beats p{margin:0 0 .5rem;color:var(--label);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}.pre-beats ul{list-style:none;margin:0;padding:0;columns:2}.pre-beats a{color:var(--cream)}.pre-beats span{color:var(--fosco)}html.js .pre-beats{display:none}
 
 /* ── RODADA AH (10 e 11/11/2026): gêneros com contagem, fileira, busca, ficha do beat, carrinho ── */
 .ft[data-n]:after{content:attr(data-n)}
@@ -1406,7 +1406,7 @@ a.ft{text-decoration:none;display:inline-flex;align-items:center}
   #beatCards .info,.lc-nome{min-width:0;padding-right:20px}
   #beatCards .col,#beatCards .dur{min-width:0;width:auto;margin:0;padding:0 12px 0 0;text-align:left}
   #beatCards .col,#beatCards .dur{display:block;font:400 .78rem 'IBM Plex Mono',monospace;color:var(--read);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #beatCards .c-gen{color:var(--label);text-transform:uppercase;font-size:.68rem;letter-spacing:.1em}
+  #beatCards .c-gen{color:var(--read);text-transform:uppercase;font-size:.68rem;letter-spacing:.1em}
   #beatCards .item.fora .col,#beatCards .item.fora .dur{color:var(--fosco)}
   #beatCards .preco,#beatCards .vendido{width:132px;min-height:40px;justify-content:center}
   .lista-cab{padding:0 10px;border:1px solid var(--wire);border-bottom-color:var(--clay);background:var(--deep)}
@@ -1524,7 +1524,7 @@ a.ft{text-decoration:none;display:inline-flex;align-items:center}
 .b-rec-q svg{flex:none;color:var(--fosco)}
 .b-rec-q span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .b-rec-q small{flex:none;color:var(--fosco);font-size:.7rem}
-.b-rec .b-rec-x{flex:none;width:44px;min-height:46px;padding:0;border:0;background:none;color:var(--dim);font-size:.85rem;cursor:pointer}
+.b-rec .b-rec-x{flex:none;width:44px;min-height:46px;padding:0;border:0;background:none;color:var(--fosco);font-size:.85rem;cursor:pointer}
 .b-rec .b-rec-q:hover span,.b-rec .b-rec-x:hover{color:var(--amber)}
 .b-rec .b-rec-q:hover,.b-rec .b-rec-x:hover,.b-rec .b-rec-limpar:hover{border-color:transparent}
 /* GANHOS 20/11, 2ª leva · 3: topo curto pra quem volta (html.volta vem do script do <head>) */
@@ -1540,3 +1540,16 @@ html.volta #beats{padding-top:18px}
 html.volta #beats .s-sub{display:none}
 html.volta #beats .s-head{margin-bottom:.4rem}
 @media(min-width:901px){html.volta .topo{padding:calc(var(--nav-h,54px) + 14px) 2.4rem 14px}.topo-curto a{font-size:1.2rem}.topo-curto b{font-size:1.35rem}html.volta #beats{padding-top:1.6rem}}
+
+/* 28/12/2026: o espaço da lista fica guardado até o JS montar (antes ela nascia com 2px e empurrava a página).
+   As alturas são as da lista cheia: fileira de gêneros, cabeçalho das colunas e 20 linhas (10 no celular). */
+.js #nbar:not(:has(>.gfila)) .nb-meta{padding-top:55.2px;min-height:97.4px}
+.js #beatCards:empty{min-height:754px}
+@media(min-width:445px){.js #nbar:not(:has(>.gfila)) .nb-meta{min-height:0}}
+@media(min-width:761px){.js #beatCards:empty{min-height:692px}}
+@media(min-width:861px){.js #nbar:not(:has(>.gfila)) .nb-meta{padding-top:88px}.js #beatCards:empty{padding-top:40px;min-height:1042px}}
+@media(min-width:1195px){.js #nbar:not(:has(>.gfila)) .nb-meta{padding-top:48.4px}}
+/* 28/12/2026: o play da linha pelo teclado (Tab chega no número, Enter ou espaço toca) */
+#beatCards .cel-num:focus-visible{outline:2px solid var(--fire);outline-offset:2px}
+#beatCards .cel-num:focus-visible i{display:none}
+#beatCards .cel-num:focus-visible b{display:flex}

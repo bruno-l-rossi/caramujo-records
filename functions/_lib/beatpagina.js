@@ -128,7 +128,7 @@ const CSS = `
 @font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:swap;src:url(/assets/fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:'Cormorant Garamond';font-weight:500;font-style:italic;font-display:swap;src:url(/assets/fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2')}
 @font-face{font-family:'IBM Plex Mono';font-weight:400;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}
-:root{--black:#14110d;--deep:#1A1815;--mole:#221e18;--earth:#2a241c;--loam:#3a3127;--clay:#A87B4A;--amber:#c3a074;--bone:#E8E0CF;--cream:#f2ecdf;--blood:#8C3B2E;--fire:#b98f5e;--dim:#6f6757;--wire:#332c22;--read:#b89e72;--label:#9e7c48;
+:root{--black:#14110d;--deep:#1A1815;--mole:#221e18;--earth:#2a241c;--loam:#3a3127;--clay:#A87B4A;--amber:#c3a074;--bone:#E8E0CF;--cream:#f2ecdf;--blood:#8C3B2E;--fire:#b98f5e;--dim:#6f6757;--fosco:#948365;--wire:#332c22;--read:#b89e72;--label:#9e7c48;
   --serif:'Cormorant Garamond',Georgia,serif;--sans:'Helvetica Neue',Helvetica,Arial,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -142,7 +142,7 @@ img{display:block}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 ${TOPO_CSS}.wrap{max-width:1120px;margin:0 auto;padding:0 2.4rem}
 .migalha{font:400 .66rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--label);padding:22px 0 18px;display:flex;flex-wrap:wrap;gap:.6em}
-.migalha a{color:var(--read)}.migalha a:hover{color:var(--fire)}.migalha .bar{color:var(--dim)}
+.migalha a{color:var(--read)}.migalha a:hover{color:var(--fire)}.migalha .bar{color:var(--fosco)}
 .kicker{font-size:.62rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--clay)}
 .off{display:inline-block;vertical-align:1px;margin-left:6px;font:700 .56rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--black);background:var(--fire);padding:.3rem .42rem}
 /* linhas no estilo da vitrine */
@@ -151,7 +151,7 @@ ${TOPO_CSS}.wrap{max-width:1120px;margin:0 auto;padding:0 2.4rem}
 .item:hover,.item.tocando{background:var(--deep)}
 .item:before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--fire);transform:scaleY(0);transition:transform .16s ease}
 .item:hover:before,.item.tocando:before{transform:scaleY(1)}
-.item .num{width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center;font:400 .72rem var(--mono);color:var(--dim)}
+.item .num{width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center;font:400 .72rem var(--mono);color:var(--fosco)}
 .item .num i{font-style:normal}
 .item .num svg{width:13px;height:13px;display:none}
 .item:hover .num,.item.tocando .num{background:var(--mole);border:1px solid var(--wire);color:var(--bone)}
@@ -167,7 +167,7 @@ ${TOPO_CSS}.wrap{max-width:1120px;margin:0 auto;padding:0 2.4rem}
 @media(hover:hover) and (pointer:fine){.item:not(.fora) a.nome:hover{text-decoration:underline;text-decoration-color:var(--fire);text-decoration-thickness:1px;text-underline-offset:4px}}
 .item .ficha{font:400 .7rem var(--mono);color:var(--read);margin-top:3px;letter-spacing:.02em}
 .item .ficha em{font-style:normal;color:var(--clay);text-transform:uppercase;font-size:.64rem;letter-spacing:.1em}
-.item .dur{flex:none;font:400 .72rem var(--mono);color:var(--dim)}
+.item .dur{flex:none;font:400 .72rem var(--mono);color:var(--fosco)}
 .item .corrida{position:absolute;left:0;bottom:-1px;height:2px;background:var(--fire)}
 .preco{flex:none;display:inline-flex;align-items:center;gap:7px;background:var(--bone);color:var(--black);border:1px solid var(--bone);font:500 .76rem var(--mono);padding:.52rem .8rem;white-space:nowrap;transition:background .14s,border-color .14s}
 .preco svg{width:15px;height:15px}
@@ -182,7 +182,7 @@ ${TOPO_CSS}.wrap{max-width:1120px;margin:0 auto;padding:0 2.4rem}
 .item .preco{background:transparent;color:var(--cream);border-color:var(--clay)}
 .item .preco:hover{background:var(--fire);border-color:var(--fire);color:var(--black)}
 .item .preco.no-carrinho{background:var(--bone);border-color:var(--bone);color:var(--black)}
-.vendido{flex:none;font-size:.58rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blood);border:1px solid var(--blood);padding:.52rem .8rem}
+.vendido{flex:none;font-size:.58rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:color-mix(in srgb,var(--blood) 62%,var(--bone));border:1px solid var(--blood);padding:.52rem .8rem}
 .item.fora .nome{color:var(--amber);text-decoration:line-through;text-decoration-color:var(--blood);text-decoration-thickness:1.5px}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;background:var(--bone);color:var(--black);font-size:.8rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;transition:background .14s}
 .btn svg{width:18px;height:18px}
@@ -217,7 +217,7 @@ body.tocando .aviso{bottom:96px}
 .tocador{display:flex;align-items:center;gap:14px;margin-top:26px;padding:14px;border:1px solid var(--wire);background:var(--deep)}
 .tocador .pp{width:48px;height:48px;flex:none;background:var(--fire);color:var(--black);display:flex;align-items:center;justify-content:center}
 .tocador .pp svg{width:18px;height:18px}
-.tocador .t{font:400 .72rem var(--mono);color:var(--dim);flex:none;min-width:2.6em}
+.tocador .t{font:400 .72rem var(--mono);color:var(--fosco);flex:none;min-width:2.6em}
 .trilha{flex:1;height:22px;position:relative;cursor:pointer;touch-action:none}
 .trilha:before{content:'';position:absolute;left:0;right:0;top:10px;height:2px;background:var(--loam)}
 .trilha i{position:absolute;left:0;top:10px;height:2px;background:var(--fire);width:0}
@@ -257,7 +257,7 @@ body.tocando .aviso{bottom:96px}
 .tape{grid-area:tape;display:flex;align-items:center;gap:14px;padding:12px;border:1px solid var(--wire);background:var(--mole);transition:border-color .14s}
 .tape:hover{border-color:var(--clay)}
 .tape img{flex:none;object-fit:cover;border:1px solid var(--wire)}
-.tape .k{font-size:.56rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--label)}
+.tape .k{font-size:.56rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--read)}
 .tape .n{font:600 1.1rem/1.2 var(--serif);color:var(--cream);margin-top:4px}
 .tape .q{font:400 .68rem var(--mono);color:var(--read);margin-top:3px}
 .tape .seta{margin-left:auto;color:var(--fire);font-size:1.2rem;padding-right:4px}
@@ -285,9 +285,9 @@ body.tocando .aviso{bottom:96px}
 .generos{display:flex;flex-wrap:wrap;gap:8px;padding:18px 0;border-top:1px solid var(--wire);list-style:none}
 .generos a{display:block;font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--read);border:1px solid var(--wire);padding:.6rem .85rem;white-space:nowrap}
 .generos a:hover{border-color:var(--clay);color:var(--bone)}
-.generos a i{font:400 .64rem var(--mono);color:var(--dim);margin-left:6px;font-style:normal}
+.generos a i{font:400 .64rem var(--mono);color:var(--fosco);margin-left:6px;font-style:normal}
 .generos a[aria-current]{background:var(--fire);color:var(--black);border-color:var(--fire)}.generos a[aria-current] i{color:var(--black)}
-.ordem{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 0 12px;font:400 .68rem var(--mono);color:var(--dim)}
+.ordem{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 0 12px;font:400 .68rem var(--mono);color:var(--fosco)}
 .ordem select{font:400 .7rem var(--mono);color:var(--read);background:var(--mole);border:1px solid var(--wire);padding:.4rem .5rem;border-radius:0}
 .pacote{margin-top:44px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 24px;border:1px solid var(--clay);background:var(--mole)}
 .pacote .k{font-size:.58rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--fire)}
@@ -300,7 +300,7 @@ body.tocando .aviso{bottom:96px}
 body.tocando .barra{transform:none}
 body.tocando{padding-bottom:64px}
 /* Ajuda (rodada Q, 18/10/2026): saiu o botão flutuante; a Ajuda mora no "?" do topo (topo.js) */
-.barra .t{font:400 .7rem var(--mono);color:var(--dim);flex:none}
+.barra .t{font:400 .7rem var(--mono);color:var(--fosco);flex:none}
 .barra .trilha{max-width:420px}
 .barra .capinha{width:38px;height:38px}
 .barra .quem{display:flex;align-items:center;gap:12px;min-width:0;flex:1}

@@ -212,13 +212,14 @@ function pastilha(t, nova, emAlta) {
   return '';
 }
 
-function grade(tapes, nova = null, emAlta = null) {
+// 28/12/2026: com a aba fechada, nenhuma capa baixa antes da hora (as 6 primeiras saíam sempre na frente)
+function grade(tapes, nova = null, emAlta = null, aberta = true) {
   return tapes.map((t, i) => {
     // endereço limpo pro Google; a origem vai no data-de (_lib/origem.js, 08/10/2026)
     const href = `/${t.slug}/${t.code}`;
     const img = t.capa
-      ? `<img src="${esc(capaUrl(t.capa, 'm'))}" srcset="${esc(capaUrl(t.capa, 'p'))} 200w, ${esc(capaUrl(t.capa, 'm'))} 480w, ${esc(capaUrl(t.capa))} 1000w" sizes="(max-width:600px) 31vw, (max-width:820px) 24vw, 222px" alt="Capa da beat tape ${esc(t.name)}" width="1000" height="1000"${i < 6 ? '' : ' loading="lazy"'} decoding="async">`
-      : `<img class="semcapa" src="/assets/brand/caramujo-v.svg" alt="Beat tape ${esc(t.name)}" width="300" height="300"${i < 6 ? '' : ' loading="lazy"'}>`;
+      ? `<img src="${esc(capaUrl(t.capa, 'm'))}" srcset="${esc(capaUrl(t.capa, 'p'))} 200w, ${esc(capaUrl(t.capa, 'm'))} 480w, ${esc(capaUrl(t.capa))} 1000w" sizes="(max-width:600px) 31vw, (max-width:820px) 24vw, 222px" alt="Capa da beat tape ${esc(t.name)}" width="1000" height="1000"${aberta && i < 6 ? '' : ' loading="lazy"'} decoding="async">`
+      : `<img class="semcapa" src="/assets/brand/caramujo-v.svg" alt="Beat tape ${esc(t.name)}" width="300" height="300"${aberta && i < 6 ? '' : ' loading="lazy"'}>`;
     return `<a class="tape" href="${esc(href)}"${deAttr('perfil')} data-id="${t.id}"><span class="capa">${img}<span class="sobre" aria-hidden="true"><b>${esc(t.name)}</b><i>${beats(t.n)}</i></span>${pastilha(t, nova, emAlta)}</span><span class="leg"><b>${esc(t.name)}</b><i>${beats(t.n)}</i></span></a>`;
   }).join('\n');
 }
@@ -249,12 +250,17 @@ function redesMus(m) {
 }
 const playMus = (m, k) => `<button class="mx-play" type="button" data-m="${k}" data-nome="${esc(m.nome)}" aria-label="Ouvir ${esc(m.nome)}">${ICONE_TOCA}${ICONE_PAUSA}</button>`;
 
-function cardDestaque(m, k) {
+// Fileira que desliza (28/12/2026): a foto fora da tela espera em data-src e entra quando o dedo chega
+// perto (o script LONGE, no fim da página). Antes o celular baixava as 20 de uma vez.
+const longe = (img) => img.replace(' src="', ' data-src="').replace(' srcset="', ' data-srcset="');
+
+function cardDestaque(m, k, aberta = true) {
   const c = capaMus(m);
-  const img = `<img class="mx-img${c.sem ? ' sem' : ''}" src="${esc(c.src)}"${c.srcset ? ` srcset="${esc(c.srcset)}" sizes="(max-width:600px) 76vw, 280px"` : ''} alt="Capa de ${esc(m.nome)}" width="640" height="640"${k < 2 ? '' : ' loading="lazy"'} decoding="async">`;
+  const img = `<img class="mx-img${c.sem ? ' sem' : ''}" src="${esc(c.src)}"${c.srcset ? ` srcset="${esc(c.srcset)}" sizes="(max-width:600px) 76vw, 280px"` : ''} alt="Capa de ${esc(m.nome)}" width="640" height="640"${aberta && k < 2 ? '' : ' loading="lazy"'} decoding="async">`;
+  const foto = k < 2 ? img : longe(img);
   const capa = temAudio(m)
-    ? `<div class="mx-c">${img}${playMus(m, k)}</div>`
-    : `<a class="mx-c" href="${esc(linkMus(m))}" target="_blank" rel="noopener" data-rede="${m.spotify ? 'musica-spotify' : 'musica-youtube'}" aria-label="Ouvir ${esc(m.nome)} ${m.spotify ? 'no Spotify' : 'no YouTube'}">${img}</a>`;
+    ? `<div class="mx-c">${foto}${playMus(m, k)}</div>`
+    : `<a class="mx-c" href="${esc(linkMus(m))}" target="_blank" rel="noopener" data-rede="${m.spotify ? 'musica-spotify' : 'musica-youtube'}" aria-label="Ouvir ${esc(m.nome)} ${m.spotify ? 'no Spotify' : 'no YouTube'}">${foto}</a>`;
   return `<article class="mx-card" data-m="${k}">${capa}<div class="mx-txt"><div class="mx-info"><b class="mx-n">${esc(m.nome)}</b>${m.artistas ? `<span class="mx-a">${esc(m.artistas)}</span>` : ''}</div>${redesMus(m)}</div>${temAudio(m) ? '<span class="mx-barra" aria-hidden="true"><i></i></span>' : ''}</article>`;
 }
 
@@ -277,7 +283,7 @@ export function linhaGravou(gv, origem = 'perfil-gravou') {
   const resto = gv.artistas.length - mostra.length;
   const de = deAttr(origem) + ` data-de-musicas="${DE_FIM.musicas.gravou}" data-de-tapes="${DE_FIM.tapes.gravou}"`;
   return `<section class="qg-ent" aria-labelledby="qgEntT"><div class="qg-ent-cab"><h3 id="qgEntT">Quem já gravou</h3><span class="mx-direita"><a class="qg-ver" href="/rideblan33/artistas"${de} data-rede="aba-gravou">Ver todos ›</a><span class="mx-setas" hidden><button type="button" id="qgAnt" aria-label="Artistas anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" id="qgProx" aria-label="Mais artistas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></span></span></div>` +
-    `<div class="qg-tr-w"><div class="qg-tr" id="qgTr">${mostra.map((a) => `<a class="qg-c" href="/rideblan33/artistas#${esc(a.slug)}"${de} data-rede="aba-gravou-artista">${fotoArtista(a)}<b>${esc(a.nome)}</b></a>`).join('')}` +
+    `<div class="qg-tr-w"><div class="qg-tr" id="qgTr">${mostra.map((a, i) => `<a class="qg-c" href="/rideblan33/artistas#${esc(a.slug)}"${de} data-rede="aba-gravou-artista">${i < 4 ? fotoArtista(a) : longe(fotoArtista(a))}<b>${esc(a.nome)}</b></a>`).join('')}` +
     `<a class="qg-c qg-c-fim" href="/rideblan33/artistas"${de} data-rede="aba-gravou" aria-label="Ver todos os ${gv.artistas.length} artistas"><span class="qg-fim">${mosaicoGravou(lista, mostra)}<span class="qg-veu">${resto > 0 ? `+${resto}` : 'Todos'}</span></span><b>Ver todos</b><i class="qg-n">${gv.artistas.length} artistas</i></a></div></div></section>`;
 }
 
@@ -298,7 +304,7 @@ function separarNaPagina(mus) {
   return globalThis.__CR_RECENTES === true || !destaques.length ? { destaques, recentes } : { destaques, recentes: [] };
 }
 
-export function abaMusicas(mus, { previa = false } = {}) {
+export function abaMusicas(mus, { previa = false, aberta = true } = {}) {
   const { destaques, recentes } = separarNaPagina(mus);
   const n = destaques.length + recentes.length;
   let h = '';
@@ -306,7 +312,7 @@ export function abaMusicas(mus, { previa = false } = {}) {
   h += `<h2 class="so-leitor">Músicas produzidas pelo @rideblan33</h2>`;
   if (destaques.length) {
     h += `<section class="mx-sec" aria-labelledby="mxDest"><div class="cab"><h3 id="mxDest">Destaques</h3><span class="mx-direita"><span>${destaques.length} ${destaques.length === 1 ? 'música' : 'músicas'}</span><span class="mx-setas" hidden><button type="button" id="mxAnt" aria-label="Destaques anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" id="mxProx" aria-label="Mais destaques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></span></span></div>` +
-      `<div class="mx-trilho" id="mxTrilho">${destaques.map((m, k) => cardDestaque(m, k)).join('')}</div></section>`;
+      `<div class="mx-trilho" id="mxTrilho">${destaques.map((m, k) => cardDestaque(m, k, aberta)).join('')}</div></section>`;
   }
   const vaga = recentes.some(temAudio);
   // 26/10/2026: o Quem já gravou e o "Quer um som assim?" saíram daqui e moram no fim do perfil,
@@ -395,9 +401,9 @@ export function paginaPerfil(dados, { url, aba = 'musicas', previa = false, prev
   const comMusicas = !!(mus && (mus.noAr || previa));
   const gvMeta = !Array.isArray(dados) && dados.gravou ? dados.gravou : null;
   const gravou = gvMeta && (gvMeta.noAr || previaGravou) ? montarGravou(gvMeta) : null;
-  const abaMus = comMusicas ? abaMusicas(mus, { previa }) : null;
   const tocaveis = comMusicas ? musicasDoPerfil(mus) : [];
   const abaIni = comMusicas && aba === 'tapes' ? 'tapes' : 'musicas';
+  const abaMus = comMusicas ? abaMusicas(mus, { previa, aberta: abaIni === 'musicas' }) : null;
   const tocaAlgo = !!(tocador || tocaveis.length);
   // o botão do topo muda com a aba (06/10/2026): em Músicas toca o último lançamento (o 1º
   // destaque e segue em ordem até as recentes); em Beat tapes, a última beat tape
@@ -765,7 +771,7 @@ ${abaMus.html}
   <div class="aba-corpo" id="pTapes" role="tabpanel" aria-labelledby="abaTapes"${abaIni === 'tapes' ? '' : ' hidden'}>
   <h2 class="so-leitor">Beat tapes</h2>` : `  <div class="cab"><h2>Beat tapes</h2><span>${tapes.length} ${tapes.length === 1 ? 'tape' : 'tapes'}</span></div>`}
   <div class="moldura"><div class="grade${tapes.length > 12 ? ' corta cortada' : ''}" id="tGrade">
-${grade(tapes, idNova, idEmAlta)}
+${grade(tapes, idNova, idEmAlta, !comMusicas || abaIni === 'tapes')}
   </div></div>
 ${tapes.length > 10 ? '  <div class="t-mais" id="tMais"><button type="button">Mostrar mais</button></div>\n' : ''}${comMusicas ? '  </div>\n' : ''}${fimPerfil(gravou, comMusicas ? abaIni : 'tapes')}
 </main>
@@ -952,6 +958,21 @@ ${rodape('perfil')}
       }catch(e){}
     });
   }
+
+  // LONGE (28/12/2026): as fotos das fileiras que deslizam entram quando chegam perto da tela
+  [['mxTrilho',150],['qgTr',300]].forEach(function(par){
+    var fila=document.getElementById(par[0]); if(!fila) return;
+    var fotos=[].slice.call(fila.querySelectorAll('img[data-src]'));
+    function poe(im){
+      var ss=im.getAttribute('data-srcset'), s=im.getAttribute('data-src'); if(!s) return;
+      im.removeAttribute('data-srcset'); im.removeAttribute('data-src');
+      if(ss) im.setAttribute('srcset',ss);
+      im.src=s;
+    }
+    if(!('IntersectionObserver' in window)){ fotos.forEach(poe); return; }
+    var olho=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ olho.unobserve(e.target); poe(e.target); } }); },{root:fila,rootMargin:'0px '+par[1]+'px'});
+    fotos.forEach(function(im){ olho.observe(im); });
+  });
 
   // abas Músicas | Beat tapes (05/10/2026): o servidor já abre a certa pela origem; o
   // #musicas / #tapes do endereço manda (e guarda a escolha pra quem volta pra página)

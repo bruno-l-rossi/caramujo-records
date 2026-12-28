@@ -113,7 +113,7 @@ export const TOPO_CSS_CEL = `  .topo{padding:0 .7rem 0 1rem}.topo ul{display:non
   .mc-lista{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
   .menu-cel .mc-lista a{padding:9px 0;font:500 1.12rem/1.2 var(--serif);letter-spacing:0;text-transform:none;color:var(--read)}
   .menu-cel .mc-lista a[aria-current]{color:var(--cream);text-decoration:underline;text-decoration-color:var(--fire);text-decoration-thickness:1px;text-underline-offset:4px}
-  .mc-lista a i{font:400 .68rem var(--mono);font-style:normal;color:var(--dim);margin-left:7px}
+  .mc-lista a i{font:400 .68rem var(--mono);font-style:normal;color:var(--fosco,#948365);margin-left:7px}
   .topo .dir{gap:2px}
   .aj-bt,.topo .aj-bt{border:0;padding:0;width:44px;height:44px;margin:0;justify-content:center}.aj-bt span{display:none}.aj-bt svg{width:22px;height:22px}
   .aj-folha{left:0;right:0;width:auto;border-left:0;border-right:0}

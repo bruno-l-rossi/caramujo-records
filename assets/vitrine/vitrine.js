@@ -194,7 +194,7 @@ function renderCards(){
   if(window.__svModo&&window.__svTem) src=src.filter(b=>window.__svTem(b.id));
   ordenarBeats(src);
   if(src.length===0){
-    wrap.innerHTML=`<div style="padding:2.5rem;text-align:center;color:var(--dim);font-size:.78rem;">Nenhum beat disponível neste filtro no momento.</div>`;
+    wrap.innerHTML=`<div style="padding:2.5rem;text-align:center;color:var(--fosco);font-size:.78rem;">Nenhum beat disponível neste filtro no momento.</div>`;
     // busca sem resultado (27/10/2026): diz o que dá pra procurar
     if(beatQuery){ var vz=wrap.firstChild, bx=document.getElementById('beatSearchTop'); vz.className='busca-vazia'; vz.textContent='Nada com “'+((bx&&bx.value.trim())||beatQuery)+'”. Dá pra buscar por nome, gênero, BPM (ex.: 140) ou tom (ex.: Dm).'; }
     document.getElementById('pagination').style.display='flex';
@@ -226,7 +226,7 @@ function renderCards(){
       ? `<img class="capa" src="${f.capa}" alt="" loading="lazy" decoding="async">`
       : `<div class="capa vazia"><img src="assets/brand/selo-creme.svg" alt="" width="26" height="26"></div>`;
     return `<div class="item${b.sold?' fora':''}" data-bid="${b.id}">
-      <div class="cel-num"><i>${String(globalIdx+1).padStart(2,'0')}</i><b>${ICO_PLAY}</b><span class="eq3"><s></s><s></s><s></s></span></div>
+      <div class="cel-num" role="button" tabindex="0" aria-label="Tocar ${escA(b.name)}"><i>${String(globalIdx+1).padStart(2,'0')}</i><b>${ICO_PLAY}</b><span class="eq3"><s></s><s></s><s></s></span></div>
       ${capa}
       <div class="info">
         <a class="nome" href="${paginaDoBeat(b.name)}">${b.name}</a>
@@ -946,7 +946,7 @@ async function goToPayment(){
       brickController=null;
     }
     const container=document.getElementById('mpBrickContainer');
-    container.innerHTML='<div style="padding:2rem;text-align:center;color:var(--dim);font-size:.75rem;letter-spacing:.1em;">CARREGANDO PAGAMENTO…</div>';
+    container.innerHTML='<div style="padding:2rem;text-align:center;color:var(--fosco);font-size:.75rem;letter-spacing:.1em;">CARREGANDO PAGAMENTO…</div>';
 
     // Aguardar container estar visível no DOM
     await new Promise(r=>setTimeout(r,300));
@@ -1112,10 +1112,10 @@ async function goToPayment(){
       <div class="pix-reserva" style="padding:1.5rem;border:1px solid var(--wire);background:var(--mole);">
         <p style="font-family:'Cormorant Garamond',sans-serif;font-size:1rem;color:var(--cream);letter-spacing:.1em;margin-bottom:.5rem;">PAGAMENTO VIA PIX</p>
         <p style="font-size:.7rem;color:var(--amber);margin-bottom:1rem;line-height:1.6;">O cartão não carregou agora. Dá pra pagar com PIX: o código sai na hora e a entrega é a mesma.</p>
-        <p style="font-size:.76rem;color:var(--dim);line-height:1.8;">Total no PIX: <strong style="color:var(--cream)">R$ ${reais(valorPix(totalFallback))}</strong>${pixOff()?` (${pixOff()}% off)`:''}</p>
+        <p style="font-size:.76rem;color:var(--fosco);line-height:1.8;">Total no PIX: <strong style="color:var(--cream)">R$ ${reais(valorPix(totalFallback))}</strong>${pixOff()?` (${pixOff()}% off)`:''}</p>
         <button class="mp-btn-primary" id="mpPixDireto" type="button" style="margin-top:1rem;" onclick="pagarPixDireto(this)">GERAR O PIX</button>
         <p id="mpPixDiretoErr" role="alert" style="font-size:.7rem;color:var(--bone);line-height:1.6;margin-top:.8rem;"></p>
-        <p style="font-size:.66rem;color:var(--dim);line-height:1.7;margin-top:.8rem;">Prefere cartão? <button type="button" onclick="location.reload()" style="all:unset;cursor:pointer;color:var(--amber);text-decoration:underline;">Recarregue a página</button>. Qualquer problema, chama o <strong style="color:var(--bone)">@rideblan33</strong> no Instagram.</p>
+        <p style="font-size:.66rem;color:var(--fosco);line-height:1.7;margin-top:.8rem;">Prefere cartão? <button type="button" onclick="location.reload()" style="all:unset;cursor:pointer;color:var(--amber);text-decoration:underline;">Recarregue a página</button>. Qualquer problema, chama o <strong style="color:var(--bone)">@rideblan33</strong> no Instagram.</p>
       </div>`;
   }
 }
@@ -1395,6 +1395,8 @@ try{
       el.classList.toggle('tocando',meu);
       el.classList.toggle('rodando',meu&&tocando);
       var b=el.querySelector('.cel-num b'); if(b) ico(b,(meu&&tocando)?ICO_PAUSE:ICO_PLAY);
+      var bt=el.querySelector('.cel-num'), nm=el.querySelector('.nome'), rot=((meu&&tocando)?'Pausar ':'Tocar ')+(nm?nm.textContent:'');
+      if(bt&&bt.getAttribute('aria-label')!==rot) bt.setAttribute('aria-label',rot);
       var c=el.querySelector('.corrida'); if(c) c.style.width=meu?(f*100)+'%':'0';
     }
     // modal do pacote: play/pause em cada beat e a linha de progresso embaixo
@@ -1590,6 +1592,13 @@ try{
     if(alvo.closest && alvo.closest('#beatCards a.nome')) return;   // computador: o nome abre a página do beat
     var linha=alvo.closest?alvo.closest('#beatCards .item'):null;
     if(linha) window.tocarBeat(linha.dataset.bid);
+  });
+  // 28/12/2026: o mesmo play pelo teclado. O Tab para no número da linha; Enter ou espaço toca e pausa
+  document.addEventListener('keydown',function(e){
+    if((e.key!=='Enter'&&e.code!=='Space')||e.repeat||e.metaKey||e.ctrlKey||e.altKey) return;
+    var n=e.target&&e.target.closest?e.target.closest('#beatCards .cel-num'):null, l=n&&n.closest('.item');
+    if(!l) return;
+    e.preventDefault(); window.tocarBeat(l.dataset.bid);
   });
 
   // (o "Ouvir os beats" do hero, window.ouvirCatalogo, saiu com o hero em 04/11/2026: a 1ª linha já está na 1ª tela)
