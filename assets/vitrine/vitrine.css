@@ -1551,5 +1551,5 @@ html.volta #beats .s-head{margin-bottom:.4rem}
 @media(min-width:1195px){.js #nbar:not(:has(>.gfila)) .nb-meta{padding-top:48.4px}}
 /* 28/12/2026: o play da linha pelo teclado (Tab chega no número, Enter ou espaço toca) */
 #beatCards .cel-num:focus-visible{outline:2px solid var(--fire);outline-offset:2px}
-#beatCards .cel-num:focus-visible i{display:none}
 #beatCards .cel-num:focus-visible b{display:flex}
+#beatCards .cel-num:focus-visible i{display:none}
