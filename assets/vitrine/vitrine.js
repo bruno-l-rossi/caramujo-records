@@ -180,6 +180,54 @@ const porPagina=()=>computador()?20:10;
 let curPage = 1;
 let beatQuery = '';
 
+// a linha de um beat na lista (n = o número que aparece). Usada pela lista e pela busca sem resultado
+function linhaBeat(b,n){
+  const inBeat=cart.some(c=>c.beatId===b.id&&c.stems===false);
+  const f=(window.__VIT||{})[String(b.id)]||{};
+  const genreLabel=GENRE_LABELS[b.genre]||b.genre;
+  const resto=[b.bpm?b.bpm+' BPM':'',b.key||''].filter(Boolean).join('  ·  ');
+  const capa=f.capa
+    ? `<img class="capa" src="${f.capa}" alt="" loading="lazy" decoding="async">`
+    : `<div class="capa vazia"><img src="assets/brand/selo-creme.svg" alt="" width="26" height="26"></div>`;
+  return `<div class="item${b.sold?' fora':''}" data-bid="${b.id}">
+    <div class="cel-num" role="button" tabindex="0" aria-label="Tocar ${escA(b.name)}"><i>${String(n).padStart(2,'0')}</i><b>${ICO_PLAY}</b><span class="eq3"><s></s><s></s><s></s></span></div>
+    ${capa}
+    <div class="info">
+      <a class="nome" href="${paginaDoBeat(b.name)}">${b.name}</a>
+      <div class="ficha"><em>${genreLabel}</em>${resto?'  ·  '+resto:''}</div>
+    </div>
+    <span class="col c-gen">${genreLabel}</span><span class="col c-bpm">${b.bpm||''}</span><span class="col c-tom">${b.key||''}</span>
+    <span class="dur">${f.dur?fmtDur(f.dur):''}</span>
+    ${b.sold
+      ? `<a class="vendido" href="${paginaDoBeat(b.name)}#parecidos" data-de="vendido" onclick="event.stopPropagation()" aria-label="${escA(b.name)} já foi vendido: ver beats parecidos"><i>Vendido</i><span>Parecidos<b>›</b></span></a>`
+      : `<button class="preco${inBeat?' on':''}" id="bb${b.id}" type="button" onclick="event.stopPropagation();botaoBeat(${b.id})" aria-label="${inBeat?escA(b.name)+' está no carrinho: abrir o carrinho':'Pôr '+escA(b.name)+' no carrinho'}">${rotuloBotao(inBeat)}</button>`}
+    <i class="corrida"></i>
+  </div>`;
+}
+
+// Busca sem resultado (29/12/2026, desenho i1 de 20/11): os beats à venda mais perto do que a pessoa pediu.
+// Primeiro o que casa mas o filtro escondeu; depois mesmo tom com BPM ±10; só o BPM; só o tom. O gênero
+// digitado vale sempre. Sem tom, BPM nem gênero no texto, não invento: volta null.
+function maisPerto(){
+  const V=window.__VIT||{}, venda=BEATS.filter(b=>!b.sold&&(!window.__VIT_OK||(V[String(b.id)]||{}).mp3));
+  const fora=venda.filter(casaBusca);
+  if(fora.length) return {rot:'Fora do filtro',l:ordenarBeats(fora)};
+  const ts=lerBusca(beatQuery), g=(ts.find(t=>t.g)||{}).g, tom=(ts.find(t=>t.tom)||{}).tom, r=ts.find(t=>t.bpm||t.de);
+  const de=r?(r.de||r.bpm)-10:0, ate=r?(r.ate||r.bpm)+10:0, meio=(de+ate)/2;
+  const noTom=b=>{ const k=tomDoBeat(b.key); return !!k&&k.pc===tom.pc&&(!tom.q||tom.q===k.q); };
+  const noBpm=b=>b.bpm>=de&&b.bpm<=ate;
+  const R=g?[GENRE_LABELS[g]||g]:[], G=b=>!g||b.genre===g, rotB=de+' a '+ate+' BPM', tent=[];
+  if(tom&&r) tent.push([R.concat('Mesmo tom',rotB),b=>G(b)&&noTom(b)&&noBpm(b)]);
+  if(r) tent.push([R.concat(rotB),b=>G(b)&&noBpm(b)]);
+  if(tom) tent.push([R.concat('Mesmo tom'),b=>G(b)&&noTom(b)]);
+  if(g) tent.push([R,G]);
+  for(const [rot,casa] of tent){
+    const l=ordenarBeats(venda.filter(casa));
+    if(l.length){ if(r) l.sort((a,b)=>Math.abs(a.bpm-meio)-Math.abs(b.bpm-meio)); return {rot:rot.join(' · '),l:l}; }
+  }
+  return null;
+}
+
 function renderCards(){
   const wrap=document.getElementById('beatCards');
   let src=curFilt==='todos'?BEATS.slice():BEATS.filter(b=>b.genre===curFilt);
@@ -196,7 +244,15 @@ function renderCards(){
   if(src.length===0){
     wrap.innerHTML=`<div style="padding:2.5rem;text-align:center;color:var(--fosco);font-size:.78rem;">Nenhum beat disponível neste filtro no momento.</div>`;
     // busca sem resultado (27/10/2026): diz o que dá pra procurar
-    if(beatQuery){ var vz=wrap.firstChild, bx=document.getElementById('beatSearchTop'); vz.className='busca-vazia'; vz.textContent='Nada com “'+((bx&&bx.value.trim())||beatQuery)+'”. Dá pra buscar por nome, gênero, BPM (ex.: 140) ou tom (ex.: Dm).'; }
+    if(beatQuery){
+      const vz=wrap.firstChild, bx=document.getElementById('beatSearchTop'), pt=maisPerto(), n=pt?pt.l.length:0;
+      vz.className='busca-vazia';
+      vz.textContent='Nada com “'+((bx&&bx.value.trim())||beatQuery)+'”. '+(pt?'O mais perto:':'Dá pra buscar por nome, gênero, BPM (ex.: 140) ou tom (ex.: Dm).');
+      if(pt){
+        vz.classList.add('tem'); vz.removeAttribute('style');
+        vz.insertAdjacentHTML('afterend',`<div class="bv-cab"><b>${pt.rot}</b><small>${n>3?'3 de ':''}${n} beat${n===1?'':'s'}</small></div>${pt.l.slice(0,3).map((b,i)=>linhaBeat(b,i+1)).join('')}`);
+      }
+    }
     document.getElementById('pagination').style.display='flex';
     ['pgPrev','pgNext','pgPrevTop','pgNextTop'].forEach(id=>{
       const el=document.getElementById(id); if(el) el.style.visibility='hidden';
@@ -216,30 +272,7 @@ function renderCards(){
   const start=computador()?(curPage-1)*porPagina():0;
   const pageSrc=src.slice(start,curPage*porPagina());
 
-  wrap.innerHTML=pageSrc.map((b,i)=>{
-    const globalIdx=start+i;
-    const inBeat=cart.some(c=>c.beatId===b.id&&c.stems===false);
-    const f=(window.__VIT||{})[String(b.id)]||{};
-    const genreLabel=GENRE_LABELS[b.genre]||b.genre;
-    const resto=[b.bpm?b.bpm+' BPM':'',b.key||''].filter(Boolean).join('  ·  ');
-    const capa=f.capa
-      ? `<img class="capa" src="${f.capa}" alt="" loading="lazy" decoding="async">`
-      : `<div class="capa vazia"><img src="assets/brand/selo-creme.svg" alt="" width="26" height="26"></div>`;
-    return `<div class="item${b.sold?' fora':''}" data-bid="${b.id}">
-      <div class="cel-num" role="button" tabindex="0" aria-label="Tocar ${escA(b.name)}"><i>${String(globalIdx+1).padStart(2,'0')}</i><b>${ICO_PLAY}</b><span class="eq3"><s></s><s></s><s></s></span></div>
-      ${capa}
-      <div class="info">
-        <a class="nome" href="${paginaDoBeat(b.name)}">${b.name}</a>
-        <div class="ficha"><em>${genreLabel}</em>${resto?'  ·  '+resto:''}</div>
-      </div>
-      <span class="col c-gen">${genreLabel}</span><span class="col c-bpm">${b.bpm||''}</span><span class="col c-tom">${b.key||''}</span>
-      <span class="dur">${f.dur?fmtDur(f.dur):''}</span>
-      ${b.sold
-        ? `<a class="vendido" href="${paginaDoBeat(b.name)}#parecidos" data-de="vendido" onclick="event.stopPropagation()" aria-label="${escA(b.name)} já foi vendido: ver beats parecidos"><i>Vendido</i><span>Parecidos<b>›</b></span></a>`
-        : `<button class="preco${inBeat?' on':''}" id="bb${b.id}" type="button" onclick="event.stopPropagation();botaoBeat(${b.id})" aria-label="${inBeat?escA(b.name)+' está no carrinho: abrir o carrinho':'Pôr '+escA(b.name)+' no carrinho'}">${rotuloBotao(inBeat)}</button>`}
-      <i class="corrida"></i>
-    </div>`;
-  }).join('');
+  wrap.innerHTML=pageSrc.map((b,i)=>linhaBeat(b,start+i+1)).join('');
 
   // Barras sempre visíveis (contêm a busca); apenas botões somem com 1 página
   document.getElementById('pagination').style.display = 'flex';
@@ -722,6 +755,8 @@ function piscar(el){
   setTimeout(function(){ el.classList.remove('piscou'); }, 700);
 }
 
+// o carrinho vazio mora no index.html ("Já comprou aqui?", 29/12/2026): guardo pra repor quando esvaziar
+const CP_VAZIO=document.getElementById('cpBody').innerHTML;
 function updateCart(){
   // Badge conta unidades (pacote de 3 + 2 mixagens = 5), não linhas do carrinho
   const units=cart.reduce((s,c)=>s+(c.qty||1),0);
@@ -750,8 +785,9 @@ function updateCart(){
   const parc=document.getElementById('cpParc');
   if(parc) parc.innerHTML = pixOff()&&total>0 ? `No PIX <b>R$ ${reais(valorPix(total))}</b> (${pixOff()}% off) ou cartão em até 12x` : 'PIX ou cartão em até 12x';
   const pb=document.getElementById('cpBody');
+  document.getElementById('cartPanel').classList.toggle('vazio',!cart.length);
   if(cart.length===0){
-    pb.innerHTML='<div class="cp-empty">Nenhum item adicionado.</div>';
+    if(!pb.querySelector('.cp-empty')) pb.innerHTML=CP_VAZIO;   // já vazio: não apaga o e-mail que a pessoa digitou
     return;
   }
   pb.innerHTML=cart.map(c=>`
@@ -3185,7 +3221,7 @@ try{(function(){
     var top=gens().map(gDe).filter(function(g){ return g!=='todos'&&c[g]>0; }).slice(0,5);
     d.innerHTML='<button type="button" class="bv-limpar">Limpar busca</button>'+
       (top.length?'<span>Ou vai por gênero</span><div>'+top.map(function(g){ return '<button type="button" class="gf" data-g="'+g+'">'+esc(rot(g))+'<small>'+c[g]+'</small></button>'; }).join('')+'</div>':'');
-    v.parentNode.insertBefore(d,v.nextSibling);
+    cards.appendChild(d);   // depois dos beats mais perto, se tiver
   }
   cards.addEventListener('click',function(e){
     var t=e.target.closest&&e.target.closest('.bv-acoes button'); if(!t) return;

@@ -41,7 +41,7 @@
 <link rel="preload" href="/api/vitrine" as="fetch" crossorigin/>
 <!-- 04/11/2026: o áudio e as capas saem do som.caramujorecords.com.br; a conexão abre junto com a página -->
 <link rel="preconnect" href="https://som.caramujorecords.com.br"/>
-<link rel="stylesheet" href="/assets/vitrine/vitrine.min.css?v=dfa3e8113e">
+<link rel="stylesheet" href="/assets/vitrine/vitrine.min.css?v=091a9fbbc4">
 
 
 <link rel="canonical" href="https://caramujorecords.com.br"/>
@@ -330,13 +330,15 @@ try{
 
 <div class="overlay" id="overlay" onclick="closeAll()"></div>
 
-<div class="cart-panel" id="cartPanel">
+<div class="cart-panel vazio" id="cartPanel">
   <div class="cp-head">
     <h3>Carrinho</h3>
     <button class="cp-x" onclick="toggleCart()">✕</button>
   </div>
   <div class="cp-body" id="cpBody">
     <div class="cp-empty">Nenhum item adicionado.</div>
+    <!-- 29/12/2026 (desenho i2 de 20/11): o mesmo envio da Ajuda (js-aj-rec, /api/recuperar) -->
+    <div class="cp-ja"><b>Já comprou aqui?</b><p>Põe o e-mail da compra e os links de todos os seus beats chegam de novo.</p><form class="aj-form js-aj-rec" novalidate><input type="email" name="email" placeholder="seu@email.com" autocomplete="email" inputmode="email" enterkeyhint="send" aria-label="E-mail da compra" maxlength="120" required><button type="submit">Receber os links</button></form><p class="aj-msg" role="status" hidden></p></div>
   </div>
   <div class="cp-foot">
     <!-- 02/11/2026 (opção B): o campo abre pela linha "Cupom · Adicionar"; aplicado, a linha mostra o código, o % e o × -->
@@ -354,7 +356,7 @@ try{
       <span class="cp-tv" id="cpTot">R$ 0</span>
     </div>
     <div class="cp-parc" id="cpParc">PIX ou cartão em até 12x</div>
-    <button class="cp-add-more" onclick="addMoreItems()">← ADICIONAR MAIS ITENS</button>
+    <button class="cp-add-more" onclick="addMoreItems()"><span>← ADICIONAR MAIS ITENS</span><span>← VER OS BEATS</span></button>
     <button class="cp-ck" id="checkoutBtn" onclick="openCheckout()">FINALIZAR COMPRA →</button>
   </div>
 </div>
@@ -499,7 +501,7 @@ const PIX_OFF=5; // % de desconto no PIX (17/10/2026); o servidor lê daqui e co
 const LEVE_MAIS={'2':218,'3':297,'+':79};
 const GENRE_LABELS={'trap':'Trap','boombap':'Boom Bap','plug':'Plug','hoodtrap':'Hood Trap','experimental':'Experimental','detroit':'Detroit','drumless':'Drumless','hard':'Hard','funk':'Funk','pluggnb':'Pluggnb','drill':'Drill','nomelody':'No Melody','bounce':'Bounce'};
 </script>
-<script src="/assets/vitrine/vitrine.min.js?v=522a8ec5d6"></script>
+<script src="/assets/vitrine/vitrine.min.js?v=660b67a25a"></script>
 <!-- leva-de -->
 <script>/* leva-de: ?de= só no clique (functions/_lib/origem.js) */
 (function(){

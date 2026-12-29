@@ -1553,3 +1553,17 @@ html.volta #beats .s-head{margin-bottom:.4rem}
 #beatCards .cel-num:focus-visible{outline:2px solid var(--fire);outline-offset:2px}
 #beatCards .cel-num:focus-visible b{display:flex}
 #beatCards .cel-num:focus-visible i{display:none}
+/* 29/12/2026: busca sem resultado com os beats mais perto (i1) e carrinho vazio com "Já comprou aqui?" (i2) */
+.busca-vazia.tem{padding:1.4rem 1rem 1rem;color:var(--read);font-size:.85rem}
+.bv-cab{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:0 1rem .5rem;border-bottom:1px solid var(--wire)}
+.bv-cab b,.cp-ja>b{font:700 .6rem 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--label)}
+.bv-cab small{font:400 .7rem 'IBM Plex Mono',monospace;color:var(--fosco);white-space:nowrap}
+.item+.bv-acoes{padding-top:1.4rem}
+.vazio .cp-empty{padding:1.6rem 0}
+.cp-ja{padding:18px 16px 16px;border:1px solid var(--wire)}
+.cp-ja p{margin:8px 0 0;font-size:.84rem;line-height:1.5;color:var(--read)}
+.cp-ja .aj-msg{margin-top:10px;padding:10px 12px;border-left:2px solid var(--fire);background:rgba(185,143,94,.08);color:var(--bone)}
+.cp-ja .aj-msg.erro{border-color:#8C3B2E}
+.cp-ja .aj-form button{border:1px solid var(--clay);background:none;color:var(--cream)}
+.vazio :is(.cp-tot,.cp-parc,.cp-ck,.cp-add-more span:first-child),.cart-panel:not(.vazio) .cp-add-more span+span{display:none}
+.vazio .cp-add-more{margin:0}
