@@ -11,6 +11,7 @@ import { pacotes, precosDoProximo } from '../_lib/beatpagina.js';
 import { slug as slugDe } from '../_lib/casar.js';
 import { CHAVE_GRAVOU, fotoDaPasta } from '../_lib/gravou.js';
 import { lerAjuste, daTape, aplicarNaTape } from '../_lib/tapeajuste.js';
+import { soCabeca } from '../_lib/cabeca.js';
 
 // caminhos do site que não são artista
 const RESERVADO = new Set(['api', 'audio', 'assets', 'docs', 'previews', 'functions',
@@ -189,3 +190,4 @@ export async function onRequestGet({ params, request, env }) {
   });
 }
 
+export const onRequestHead = soCabeca(onRequestGet);

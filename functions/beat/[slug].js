@@ -5,6 +5,7 @@
 
 import { dadosLoja, paginaBeat, resposta } from '../_lib/beatpagina.js';
 import { paginaErro } from '../_lib/erro.js';
+import { soCabeca } from '../_lib/cabeca.js';
 
 export async function onRequestGet({ params, request, env }) {
   const pedido = String(params.slug || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 80);
@@ -25,3 +26,5 @@ export async function onRequestGet({ params, request, env }) {
   }
   return resposta(paginaBeat(b, loja));
 }
+
+export const onRequestHead = soCabeca(onRequestGet);

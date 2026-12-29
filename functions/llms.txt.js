@@ -5,6 +5,7 @@
 
 import { db } from './_lib/db.js';
 import { deTexto, PADRAO, cheio } from './_lib/numeros.js';
+import { soCabeca } from './_lib/cabeca.js';
 
 const VALIDADE = 10 * 60 * 1000;   // robô de IA passa pouco: 10 min de memória basta
 let guardado = { at: 0, num: null };
@@ -33,3 +34,5 @@ export async function onRequestGet({ request, env }) {
     headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=3600' }
   });
 }
+
+export const onRequestHead = soCabeca(onRequestGet);

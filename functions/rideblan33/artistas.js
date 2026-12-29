@@ -8,6 +8,7 @@ import { montarGravou } from '../_lib/gravou.js';
 import { paginaGravou } from '../_lib/gravoupagina.js';
 import { autenticado } from '../_lib/sessao.js';
 import { paginaErro } from '../_lib/erro.js';
+import { soCabeca } from '../_lib/cabeca.js';
 
 export async function onRequestGet({ request, env }) {
   const dados = await lerPerfil(request, env);
@@ -19,3 +20,5 @@ export async function onRequestGet({ request, env }) {
     headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': previa ? 'private, no-store' : 'no-cache' }
   });
 }
+
+export const onRequestHead = soCabeca(onRequestGet);

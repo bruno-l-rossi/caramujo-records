@@ -11,6 +11,7 @@
 
 import { montarVitrine } from '../api/vitrine.js';
 import { ICONES } from '../_lib/icones.js';
+import { soCabeca } from '../_lib/cabeca.js';
 
 const SITE = 'https://caramujorecords.com.br';
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -76,3 +77,5 @@ ${ICONES}
     }
   });
 }
+
+export const onRequestHead = soCabeca(onRequestGet);

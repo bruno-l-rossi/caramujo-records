@@ -11,6 +11,7 @@
 import { lerPerfil, paginaPerfil } from '../_lib/perfil.js';
 import { origem, abaInicial } from '../_lib/musicas.js';
 import { autenticado } from '../_lib/sessao.js';
+import { soCabeca } from '../_lib/cabeca.js';
 
 export async function onRequestGet({ request, env }) {
   const dados = await lerPerfil(request, env);
@@ -31,3 +32,5 @@ export async function onRequestGet({ request, env }) {
     }
   });
 }
+
+export const onRequestHead = soCabeca(onRequestGet);

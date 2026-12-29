@@ -8,6 +8,7 @@
 
 import { lerPerfil, SITE } from './_lib/perfil.js';
 import { dadosLoja } from './_lib/beatpagina.js';
+import { soCabeca } from './_lib/cabeca.js';
 
 export async function onRequestGet({ request, env }) {
   const [perfil, loja] = await Promise.all([
@@ -40,3 +41,5 @@ export async function onRequestGet({ request, env }) {
     headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' }
   });
 }
+
+export const onRequestHead = soCabeca(onRequestGet);
