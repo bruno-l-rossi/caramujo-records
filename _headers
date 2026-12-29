@@ -44,9 +44,10 @@
   Cache-Control: public, max-age=31536000, immutable
 
 # 04/11/2026: os 5 arquivos do painel também vão com ?v= do conteúdo (node testes/painel-versao.mjs)
+# 29/12/2026: 5 minutos no cache, pelo mesmo motivo do CSS e do JS da vitrine (era 1 ano)
 /assets/painel/*
   ! Cache-Control
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=300
 
 /og-image.png
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800

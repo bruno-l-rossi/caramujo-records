@@ -164,12 +164,12 @@ html.abre .topo-tag,html.abre .nav-logo img{opacity:0;animation:abMostra 0s line
 .pg-nums{display:flex;gap:.25rem;align-items:center;flex-wrap:wrap;}
 .pg-num{font-family:'IBM Plex Mono',monospace;font-size:.72rem;min-width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:1px solid var(--wire);background:transparent;color:var(--read);cursor:pointer;transition:background .14s,color .14s;}
 .pg-num:hover{border-color:var(--ember);color:var(--cream);}
-.pg-num.pg-cur{background:var(--ember);border-color:var(--ember);color:var(--cream);cursor:default;}
+.pg-num.pg-cur{background:var(--ember);border-color:var(--ember);color:var(--black);cursor:default;}
 .pg-dots{color:var(--fosco);font-size:.72rem;padding:0 .15rem;}
 .pagination-info{font-size:.88rem;letter-spacing:.1em;color:var(--cream);font-weight:700;}
 .pagination-btns{display:flex;align-items:center;gap:.4rem;}
 .pg-btn{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:.72rem;letter-spacing:.1em;font-weight:700;padding:.3rem .8rem;border:1px solid var(--wire);background:transparent;color:var(--cream);cursor:pointer;transition:background .14s,color .14s;}
-.pg-btn:hover:not(:disabled){background:var(--ember);border-color:var(--ember);color:var(--cream);}
+.pg-btn:hover:not(:disabled){background:var(--ember);border-color:var(--ember);color:var(--black);}
 .pg-btn:disabled{opacity:.3;cursor:default;}
 
 .pg-search-input{background:var(--mole);border:1px solid var(--clay);color:var(--cream);font-family:'IBM Plex Mono',monospace;font-size:.8rem;padding:.55rem .9rem;outline:none;transition:border-color .14s,box-shadow .14s;width:100%;max-width:none;}
@@ -188,7 +188,7 @@ html.abre .topo-tag,html.abre .nav-logo img{opacity:0;animation:abMostra 0s line
   white-space:nowrap;flex-shrink:0;
 }
 .ft:last-child{border-right:none;}
-.ft.on,.ft:hover{background:var(--ember);color:var(--cream);}
+.ft.on,.ft:hover{background:var(--ember);color:var(--black);}
 
 /* ═══ PACKAGES ═══════════════════════════ */
 
@@ -215,7 +215,7 @@ footer p{
 /* ═══ CART ═══════════════════════════════ */
 .cart-btn{
   position:fixed;bottom:2rem;right:2rem;z-index:8000;
-  background:var(--ember);border:none;color:var(--cream);
+  background:var(--ember);border:none;color:var(--black);
   padding:.7rem 1.4rem;cursor:pointer;
   font-family:'Cormorant Garamond',sans-serif;font-size:.95rem;
   letter-spacing:.12em;text-transform:uppercase;
@@ -304,7 +304,7 @@ footer p{
 .cp-add-more:hover{border-color:var(--amber);color:var(--amber);}
 .cp-ck{
   width:100%;padding:1rem;background:var(--ember);border:none;
-  color:var(--cream);font-family:'Cormorant Garamond',sans-serif;
+  color:var(--black);font-family:'Cormorant Garamond',sans-serif;
   font-size:1rem;letter-spacing:.15em;text-transform:uppercase;
   cursor:pointer;transition:background .14s;
 }
@@ -681,7 +681,7 @@ button.sort-select.on{background:var(--clay);border-color:var(--clay);color:var(
 .fora-ar .saidas a,.fora-ar .saidas button{font-family:var(--serif);font-size:.95rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;
   padding:.6rem 1.3rem;min-height:44px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
   transition:background .18s,border-color .18s,color .18s}
-.fora-ar .fogo{background:var(--ember);color:var(--cream);border:1px solid var(--ember)}
+.fora-ar .fogo{background:var(--ember);color:var(--black);border:1px solid var(--ember)}
 .fora-ar .fogo:hover{background:var(--fire);border-color:var(--fire)}
 .fora-ar .fantasma{color:var(--bone);border:1px solid var(--wire)}
 .fora-ar .fantasma:hover{border-color:var(--clay);color:var(--cream)}
@@ -742,7 +742,7 @@ button.sort-select.on{background:var(--clay);border-color:var(--clay);color:var(
   font-family:'Cormorant Garamond',sans-serif;font-size:1rem;
   letter-spacing:.15em;text-transform:uppercase;
   background:var(--ember);border:none;
-  color:var(--cream);cursor:pointer;transition:background .14s;
+  color:var(--black);cursor:pointer;transition:background .14s;
   margin-top:.5rem;
 }
 #mpStep1Btn{padding-left:.5rem;padding-right:.5rem;letter-spacing:.08em;white-space:nowrap;}
