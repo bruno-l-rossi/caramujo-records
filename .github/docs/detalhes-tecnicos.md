@@ -188,7 +188,7 @@ Workflows: **Catálogo dos artistas** (madrugada e manual), **Catálogo, carga g
 git add <arquivos> && git commit -m "mensagem" && git push
 ```
 
-Todo push na `main` publica. Antes de subir mudança em `functions/`, compilar com esbuild: um erro de sintaxe derruba o deploy inteiro. Mexeu no `_headers` (CSP)? Testar o checkout de ponta a ponta. Mexeu no `assets/vitrine/vitrine.css` ou `vitrine.js`? Rodar `node testes/vitrine-versao.mjs`: ele gera o `vitrine.min.css` e o `vitrine.min.js` (o que o site serve desde 03/11/2026) e troca o `?v=` deles no `index.html`. Sem isso o site segue com o `.min` velho, e como os dois ficam 1 ano guardados no navegador, quem já visitou não veria a mudança. O teste46 reprova `.min` atrasado.
+Todo push na `main` publica. Antes de subir mudança em `functions/`, compilar com esbuild: um erro de sintaxe derruba o deploy inteiro. Mexeu no `_headers` (CSP)? Testar o checkout de ponta a ponta. Mexeu no `assets/vitrine/vitrine.css` ou `vitrine.js`? Rodar `node testes/vitrine-versao.mjs`: ele gera o `vitrine.min.css` e o `vitrine.min.js` (o que o site serve desde 03/11/2026) e troca o `?v=` deles no `index.html`. Sem isso o site segue com o `.min` velho. Desde 28/12/2026 os dois valem 5 minutos no cache (`_headers`), e depois o navegador só confere se mudaram. Era 1 ano: no meio de um deploy, o endereço novo recebeu o CSS velho e o cache da Cloudflare guardou o errado. Não voltar pra 1 ano. O teste46 reprova `.min` atrasado.
 
 ---
 

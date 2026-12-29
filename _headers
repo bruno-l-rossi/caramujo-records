@@ -30,13 +30,15 @@
 /assets/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
-# 03/11/2026: o CSS e o JS da vitrine mudam de endereço a cada mudança (?v= no index.html) e as
-# fontes nunca mudam: 1 ano no navegador, sem conferir. O "!" tira o Cache-Control do /assets/*
-# de cima, que o Cloudflare juntaria com este numa linha só, separado por vírgula.
+# 28/12/2026: o CSS e o JS da vitrine valem 5 minutos; depois o navegador só confere se mudou (304,
+# sem baixar de novo). Era 1 ano: no meio de um deploy o endereço novo (?v=) pode receber o arquivo
+# velho, e o cache guardava o errado por 1 ano. O "!" tira o Cache-Control do /assets/* de cima,
+# que o Cloudflare juntaria com este numa linha só, separado por vírgula.
 /assets/vitrine/*
   ! Cache-Control
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=300
 
+# 03/11/2026: as fontes nunca mudam: 1 ano no navegador, sem conferir.
 /assets/fonts/*
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable

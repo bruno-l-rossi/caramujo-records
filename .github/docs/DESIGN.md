@@ -344,7 +344,7 @@ O CSS da vitrine saiu do `index.html` e mora em `assets/vitrine/vitrine.css` (o 
 Regra nova de visual na vitrine entra lá, nunca num `<style>` dentro do `index.html` (o
 `teste46` reprova). Desde 03/11/2026 o site serve o `vitrine.min.css` e o `vitrine.min.js`, gerados desses
 dois. Mexeu no arquivo: `node testes/vitrine-versao.mjs` gera os `.min` e troca o `?v=` no `index.html`,
-senão o site segue com o visual velho (os `.min` ficam 1 ano guardados no navegador).
+senão o site segue com o visual velho (os `.min` valem 5 minutos no cache desde 28/12/2026).
 
 ## Página do pedido (desde 10/10/2026)
 
